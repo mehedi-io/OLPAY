@@ -1,0 +1,341 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id                 String           @id @db.VarChar(50)
+  business_name      String           @db.VarChar(100)
+  email              String           @unique @db.VarChar(100)
+  password_hash      String           @db.VarChar(255)
+  api_key            String           @unique @db.VarChar(100)
+  webhook_url        String?          @db.VarChar(255)
+  account_status     String?          @default("active") @db.VarChar(20)
+  plan_type          String?          @default("free") @db.VarChar(50)
+  sms_credits        Int?             @default(0)
+  referral_code      String?          @unique @db.VarChar(50)
+  referred_by        String?          @db.VarChar(50)
+  commission_balance Decimal?         @default(0.00) @db.Decimal(10, 2)
+  brand_color        String?          @default("#0ea5e9") @db.VarChar(20)
+  brand_logo         String?          @db.Text
+  kyc_status         KycStatus?       @default(unverified)
+  kyc_document_url   String?          @db.VarChar(500)
+  kyc_submitted_at   DateTime?
+  kyc_rejection_reason String?        @db.Text
+  email_verified     Boolean?         @default(false)
+  email_verify_token String?          @db.VarChar(100)
+  created_at         DateTime?        @default(now())
+
+  wallets            WalletNumber[]
+  payment_sessions   PaymentSession[]
+  support_tickets    SupportTicket[]
+  withdrawals        Withdrawal[]
+  devices            Device[]
+  teams              Team[]
+  automation_rules   AutomationRule[]
+  landing_pages      LandingPage[]
+  payment_links      PaymentLink[]
+  bank_accounts      BankAccount[]
+  kyc_submissions    KycSubmission[]
+
+  @@map("users")
+}
+
+enum KycStatus {
+  unverified
+  pending
+  verified
+  rejected
+}
+
+model KycSubmission {
+  id            Int              @id @default(autoincrement())
+  user_id       String           @db.VarChar(50)
+  document_type String           @db.VarChar(30)
+  status        KycReviewStatus  @default(pending)
+  document_url  String           @db.Text
+  rejection_reason String?       @db.Text
+  submitted_at  DateTime         @default(now())
+
+  user          User             @relation(fields: [user_id], references: [id], onDelete: Cascade)
+
+  @@index([user_id, submitted_at])
+  @@map("kyc_submissions")
+}
+
+enum KycReviewStatus {
+  pending
+  verified
+  rejected
+}
+
+model WalletNumber {
+  id             String           @id @db.VarChar(50)
+  user_id        String           @db.VarChar(50)
+  wallet_type    String           @db.VarChar(20)
+  account_type   String           @db.VarChar(20)
+  number         String           @db.VarChar(20)
+  label          String?          @db.VarChar(50)
+  custom_qr_url  String?          @db.Text
+  status         String?          @default("active") @db.VarChar(20)
+  created_at     DateTime?        @default(now())
+
+  user           User             @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  sessions       PaymentSession[]
+
+  @@map("wallet_numbers")
+}
+
+model PaymentSession {
+  id               String        @id @db.VarChar(50)
+  user_id          String        @db.VarChar(50)
+  wallet_number_id String?       @db.VarChar(50)
+  product_name     String        @db.VarChar(255)
+  amount           Decimal       @db.Decimal(10, 2)
+  redirect_url     String?       @db.VarChar(255)
+  status           String?       @default("pending") @db.VarChar(20)
+  trx_id           String?       @unique @db.VarChar(50)
+  sender_number    String?       @db.VarChar(20)
+  fail_reason      String?       @db.Text
+  val_id           String?       @db.VarChar(100)
+  created_at       DateTime?     @default(now())
+  expires_at       DateTime
+  verified_at      DateTime?
+
+  user             User          @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  wallet_number    WalletNumber? @relation(fields: [wallet_number_id], references: [id], onDelete: SetNull)
+
+  @@map("payment_sessions")
+}
+
+model TransactionLog {
+  id            String    @id @db.VarChar(50)
+  session_id    String?   @db.VarChar(50)
+  trx_id        String?   @db.VarChar(50)
+  amount        Decimal?  @db.Decimal(10, 2)
+  sender_number String?   @db.VarChar(20)
+  result        String    @db.VarChar(30)
+  reason        String?   @db.Text
+  raw_sms       String?   @db.Text
+  created_at    DateTime? @default(now())
+
+  @@map("transactions_log")
+}
+
+model WebhookLog {
+  id              String    @id @db.VarChar(50)
+  user_id         String?   @db.VarChar(50)
+  session_id      String?   @db.VarChar(50)
+  url             String?   @db.VarChar(500)
+  payload         String?   @db.Text
+  response        String?   @db.Text
+  response_status Int?
+  attempt         Int?      @default(1)
+  created_at      DateTime? @default(now())
+
+  @@map("webhook_logs")
+}
+
+model Admin {
+  id            String    @id @db.VarChar(50)
+  username      String    @unique @db.VarChar(50)
+  email         String    @unique @db.VarChar(100)
+  password_hash String    @db.VarChar(255)
+  full_name     String?   @db.VarChar(100)
+  role          String?   @default("admin") @db.VarChar(20)
+  permissions   String?   @db.Text
+  created_at    DateTime? @default(now())
+  last_login    DateTime?
+
+  @@map("admins")
+}
+
+model SupportTicket {
+  id          Int                 @id @default(autoincrement())
+  user_id     String              @db.VarChar(50)
+  subject     String              @db.VarChar(255)
+  message     String              @db.Text
+  status      SupportTicketStatus @default(open)
+  admin_reply String?             @db.Text
+  created_at  DateTime?           @default(now())
+
+  user        User                @relation(fields: [user_id], references: [id], onDelete: Cascade)
+
+  @@map("support_tickets")
+}
+
+enum SupportTicketStatus {
+  open
+  closed
+}
+
+model PricingPlan {
+  id                 Int       @id @default(autoincrement())
+  name               String    @db.VarChar(100)
+  price              Decimal   @db.Decimal(10, 2)
+  discount_price     Decimal?  @db.Decimal(10, 2)
+  monthly_trx_limit  Int?      @default(-1)
+  wallet_limit       Int?      @default(3)
+  features           String?   @db.Text
+  is_active          Boolean?  @default(true)
+  sort_order         Int?      @default(0)
+  created_at         DateTime? @default(now())
+
+  @@map("pricing_plans")
+}
+
+model SmsPackage {
+  id             Int       @id @default(autoincrement())
+  name           String    @db.VarChar(100)
+  credits        Int
+  price          Decimal   @db.Decimal(10, 2)
+  discount_price Decimal?  @db.Decimal(10, 2)
+  is_active      Boolean?  @default(true)
+  created_at     DateTime? @default(now())
+
+  @@map("sms_packages")
+}
+
+model GlobalSetting {
+  setting_key   String    @id @db.VarChar(100)
+  setting_value String?   @db.Text
+  updated_at    DateTime? @default(now()) @updatedAt
+
+  @@map("global_settings")
+}
+
+model Notice {
+  id                Int         @id @default(autoincrement())
+  title             String      @db.VarChar(255)
+  message           String      @db.Text
+  type              NoticeType? @default(info)
+  show_on_homepage  Boolean?    @default(false)
+  show_on_dashboard Boolean?    @default(true)
+  is_active         Boolean?    @default(true)
+  created_at        DateTime?   @default(now())
+
+  @@map("notices")
+}
+
+enum NoticeType {
+  info
+  warning
+  success
+  danger
+}
+
+model Withdrawal {
+  id           Int              @id @default(autoincrement())
+  user_id      String           @db.VarChar(50)
+  amount       Decimal          @db.Decimal(10, 2)
+  method       String           @db.VarChar(50)
+  account_info String           @db.VarChar(255)
+  status       WithdrawalStatus @default(pending)
+  admin_note   String?          @db.Text
+  created_at   DateTime?        @default(now())
+
+  user         User             @relation(fields: [user_id], references: [id], onDelete: Cascade)
+
+  @@map("withdrawals")
+}
+
+enum WithdrawalStatus {
+  pending
+  completed
+  rejected
+}
+
+model Device {
+  id           Int       @id @default(autoincrement())
+  user_id      String    @db.VarChar(50)
+  device_name  String?   @db.VarChar(100)
+  device_token String?   @db.VarChar(255)
+  status       String?   @default("active") @db.VarChar(20)
+  last_sync    DateTime? @default(now())
+
+  user         User      @relation(fields: [user_id], references: [id], onDelete: Cascade)
+
+  @@map("devices")
+}
+
+model Team {
+  id         Int       @id @default(autoincrement())
+  user_id    String    @db.VarChar(50)
+  name       String?   @db.VarChar(100)
+  email      String?   @db.VarChar(100)
+  role       String?   @default("manager") @db.VarChar(50)
+  created_at DateTime? @default(now())
+
+  user       User      @relation(fields: [user_id], references: [id], onDelete: Cascade)
+
+  @@map("teams")
+}
+
+model AutomationRule {
+  id             Int       @id @default(autoincrement())
+  user_id        String    @db.VarChar(50)
+  rule_name      String?   @db.VarChar(100)
+  trigger_event  String?   @db.VarChar(50)
+  action_type    String?   @db.VarChar(50)
+  action_payload String?   @db.Text
+  status         String?   @default("active") @db.VarChar(20)
+  created_at     DateTime? @default(now())
+
+  user           User      @relation(fields: [user_id], references: [id], onDelete: Cascade)
+
+  @@map("automation_rules")
+}
+
+model LandingPage {
+  id          Int       @id @default(autoincrement())
+  user_id     String    @db.VarChar(50)
+  title       String    @db.VarChar(255)
+  slug        String    @unique @db.VarChar(100)
+  content     String?   @db.Text
+  status      String?   @default("published") @db.VarChar(20)
+  view_count  Int?      @default(0)
+  created_at  DateTime? @default(now())
+
+  user        User      @relation(fields: [user_id], references: [id], onDelete: Cascade)
+
+  @@map("landing_pages")
+}
+
+model PaymentLink {
+  id              Int       @id @default(autoincrement())
+  user_id         String    @db.VarChar(50)
+  title           String    @db.VarChar(255)
+  description     String?   @db.Text
+  amount          Decimal?  @db.Decimal(10, 2)
+  is_fixed_amount Boolean?  @default(true)
+  slug            String    @unique @db.VarChar(100)
+  status          String?   @default("active") @db.VarChar(20)
+  created_at      DateTime? @default(now())
+
+  user            User      @relation(fields: [user_id], references: [id], onDelete: Cascade)
+
+  @@map("payment_links")
+}
+
+model BankAccount {
+  id             Int       @id @default(autoincrement())
+  user_id        String    @db.VarChar(50)
+  bank_name      String    @db.VarChar(100)
+  account_name   String    @db.VarChar(100)
+  account_number String    @db.VarChar(50)
+  branch_name    String?   @db.VarChar(100)
+  routing_number String?   @db.VarChar(50)
+  is_default     Boolean?  @default(false)
+  created_at     DateTime? @default(now())
+
+  user           User      @relation(fields: [user_id], references: [id], onDelete: Cascade)
+
+  @@map("bank_accounts")
+}

@@ -1,0 +1,439 @@
+/*
+ * Shared small-screen safeguards.
+ * Page-specific layouts remain in their existing stylesheets; these rules only
+ * prevent fixed-width content from forcing horizontal scrolling.
+ */
+html,
+body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+img,
+svg,
+video,
+canvas {
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  max-width: 100%;
+}
+
+.docs-wrap .endpoint,
+.docs-wrap code {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 767px) {
+  .wrap {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .site-header .header-row {
+    min-height: 60px;
+    height: auto;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    gap: 8px;
+  }
+
+  .site-header .brand-logo {
+    height: 32px;
+  }
+
+  .site-header .header-cta {
+    gap: 4px;
+    margin-left: auto;
+  }
+
+  .site-header .header-cta .btn {
+    padding: 8px 10px;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+
+  .compare-table,
+  .docs-wrap table {
+    display: block;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    white-space: nowrap;
+  }
+
+  .compare-table th,
+  .compare-table td,
+  .docs-wrap th,
+  .docs-wrap td {
+    min-width: 120px;
+  }
+
+  .docs-wrap,
+  .contact-wrap,
+  .legal-wrap {
+    padding-top: 44px;
+    padding-bottom: 64px;
+  }
+
+  .docs-wrap h1,
+  .contact-wrap h1,
+  .legal-wrap h1 {
+    font-size: 26px;
+    line-height: 1.3;
+  }
+
+  .docs-wrap h2,
+  .legal-wrap h2 {
+    font-size: 20px;
+    line-height: 1.35;
+  }
+
+  .docs-wrap pre {
+    max-width: 100%;
+    font-size: 11px;
+    padding: 13px 14px;
+  }
+
+  .legal-wrap ul {
+    padding-left: 20px;
+    margin-left: 0;
+  }
+
+  .toast {
+    right: 12px;
+    bottom: 84px;
+    left: 12px;
+    max-width: none;
+  }
+
+  /* Dashboard (Tailwind shell) */
+  #mainSidebar {
+    max-width: 85vw;
+  }
+
+  #viewTitle {
+    font-size: 1.15rem !important;
+  }
+
+  main > header {
+    padding-left: 14px !important;
+    padding-right: 14px !important;
+  }
+
+  main > header > div {
+    gap: 8px;
+  }
+
+  main > header > div a {
+    padding: 7px 9px;
+    font-size: 11px;
+  }
+
+  main > div {
+    min-width: 0;
+    padding-bottom: 92px !important;
+  }
+
+  .panel {
+    min-width: 0;
+  }
+
+  .data-table {
+    min-width: 620px;
+  }
+
+  #filterTabs {
+    max-width: 100%;
+    overflow-x: auto;
+    flex-shrink: 0;
+  }
+
+  .olpay-section-head {
+    gap: 10px;
+  }
+
+  .olpay-hero-card {
+    min-width: 0;
+  }
+
+  .olpay-hero-meta {
+    overflow-wrap: anywhere;
+  }
+
+  /* Admin shell */
+  #dashboardApp {
+    min-width: 0;
+  }
+
+  #dashboardApp > aside {
+    display: none;
+  }
+
+  #dashboardApp > main {
+    min-width: 0;
+    width: 100%;
+  }
+
+  #dashboardApp > main > .overflow-x-auto {
+    max-width: 100%;
+  }
+
+  #globalSearchInput {
+    padding-right: 76px;
+  }
+
+  .modern-table {
+    min-width: 680px;
+  }
+
+  /* Checkout */
+  #selectionState {
+    min-height: 0;
+  }
+
+  #selectionState [class*="justify-between"] > span:last-child,
+  #selectionState [class*="justify-between"] > h3,
+  #selectionState [class*="justify-between"] > h2 {
+    overflow-wrap: anywhere;
+    text-align: right;
+  }
+
+  #pgwCard {
+    max-width: 100%;
+  }
+
+  #pgwBusinessName {
+    max-width: 42vw !important;
+  }
+
+  .mode-tab {
+    min-width: 0;
+    line-height: 1.35;
+  }
+
+  /* Auth and standalone payment pages */
+  body > .bg-white,
+  body > .pay-wrap,
+  .pay-wrap {
+    width: 100%;
+  }
+
+  .pay-card {
+    padding: 22px 18px;
+  }
+
+  .pay-head {
+    gap: 12px;
+  }
+
+  .pay-product,
+  .pay-merchant,
+  .instruction-list,
+  .number-chip {
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (max-width: 420px) {
+  .site-header .header-cta .btn-ghost {
+    display: none;
+  }
+
+  .hero h1 {
+    font-size: 25px;
+  }
+
+  .hero-copy,
+  .docs-wrap,
+  .contact-wrap,
+  .legal-wrap {
+    overflow-wrap: anywhere;
+  }
+
+  .olpay-stat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  .olpay-methods {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+
+  .olpay-method {
+    min-width: 0;
+  }
+
+  .olpay-promo {
+    align-items: flex-start;
+  }
+
+  .olpay-promo i {
+    display: none;
+  }
+
+  #pgwHeaderBg {
+    padding: 16px !important;
+  }
+}
+
+/* Final small-screen layout guardrails. */
+@media (max-width: 767px) {
+  html,
+  body {
+    width: 100%;
+    min-width: 0;
+    overflow-x: hidden;
+  }
+
+  .wrap {
+    width: 100%;
+    max-width: 100%;
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .site-header .header-row {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .site-header .brand {
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+
+  .site-header .header-cta {
+    flex: 0 0 auto;
+  }
+
+  .site-header .header-cta .btn-primary {
+    display: inline-flex !important;
+    max-width: 100px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .hero,
+  .hero-grid,
+  .hero-copy,
+  .hero-visual {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .hero h1,
+  .section-title {
+    overflow-wrap: anywhere;
+    word-break: normal;
+  }
+
+  .hero-actions,
+  .app-actions {
+    width: 100%;
+  }
+
+  .hero-actions .btn,
+  .app-actions > * {
+    max-width: 100%;
+  }
+
+  .statsbar-row {
+    width: 100%;
+  }
+
+  .footer-row,
+  .footer-cols {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .footer-cols a,
+  .footer-row p {
+    overflow-wrap: anywhere;
+  }
+
+  /* Keep wide data tables usable without widening the page itself. */
+  .panel,
+  .glass-card,
+  .pay-card,
+  .auth-card,
+  .price-card,
+  .guide-item,
+  .method-card {
+    max-width: 100%;
+  }
+
+  .overflow-x-auto,
+  .data-table-wrap {
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  #dashboardApp,
+  #dashboardApp > main,
+  #mainSidebar,
+  main {
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  #dashboardApp > main {
+    overflow-x: hidden;
+  }
+
+  .modal-content {
+    width: calc(100vw - 28px) !important;
+    max-width: calc(100vw - 28px) !important;
+  }
+
+  input,
+  select,
+  textarea {
+    min-width: 0;
+  }
+}
+
+@media (max-width: 520px) {
+  .hero h1 {
+    font-size: clamp(30px, 8.8vw, 40px) !important;
+    line-height: 1.2;
+  }
+
+  .hero .lead {
+    font-size: 15px !important;
+    line-height: 1.68;
+  }
+
+  .hero-visual {
+    overflow: visible;
+  }
+
+  .statsbar-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  .statsbar .stat-num {
+    font-size: 21px !important;
+  }
+
+  .statsbar .stat-label {
+    font-size: 11px !important;
+  }
+
+  .cta-row {
+    width: 100%;
+    border-radius: 16px !important;
+  }
+
+  .cta-row .btn {
+    width: 100%;
+  }
+
+  #pgwHeaderBg .text-2xl {
+    font-size: 1.2rem;
+  }
+}

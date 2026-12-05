@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="/favicon.png" type="image/png">
+  <link rel="shortcut icon" href="/favicon.png" type="image/png">
+  <title>Secure Checkout — OLPAY</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap');
+    body { font-family: 'Hind Siliguri', 'Inter', sans-serif; background-color: #f1f5f9; margin: 0; }
+    .font-num { font-family: 'Inter', sans-serif; }
+    .hidden { display: none !important; }
+    
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+
+    /* Loading Spinner */
+    .spinner {
+      border: 3px solid rgba(14, 165, 233, 0.2);
+      border-top-color: #DF0000;
+      border-radius: 50%;
+      width: 28px;
+      height: 28px;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* QR Scan Frame */
+    .qr-frame {
+      position: relative;
+      padding: 12px;
+      background: #FFFFFF;
+      border-radius: 16px;
+      box-shadow: 0 10px 25px -5px rgba(0,0,0,0.1);
+      display: inline-block;
+    }
+    .qr-corner {
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      border-color: currentColor;
+    }
+    .qr-tl { top: 6px; left: 6px; border-top: 3px solid; border-left: 3px solid; border-top-left-radius: 6px; }
+    .qr-tr { top: 6px; right: 6px; border-top: 3px solid; border-right: 3px solid; border-top-right-radius: 6px; }
+    .qr-bl { bottom: 6px; left: 6px; border-bottom: 3px solid; border-left: 3px solid; border-bottom-left-radius: 6px; }
+    .qr-br { bottom: 6px; right: 6px; border-bottom: 3px solid; border-right: 3px solid; border-bottom-right-radius: 6px; }
+
+    /* MFS Themes */
+    .theme-bkash { --brand: #E2136E; --brand-light: #FDF2F8; --brand-border: #FBCFE8; }
+    .theme-nagad { --brand: #F97316; --brand-light: #FFF7ED; --brand-border: #FED7AA; }
+    .theme-rocket { --brand: #8C3494; --brand-light: #FAF5FF; --brand-border: #E9D5FF; }
+    .theme-upay { --brand: #0284C7; --brand-light: #F0F9FF; --brand-border: #BAE6FD; }
+    .theme-pocket { --brand: #0D9488; --brand-light: #F0FDFA; --brand-border: #99F6E4; }
+
+    /* Mode Tabs */
+    .mode-tab.active {
+      background: white;
+      color: #0f172a;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+      font-weight: 700;
+    }
+
+    /* Copy toast */
+    #copyToast {
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+  </style>
+  <link rel="stylesheet" href="/css/responsive.css">
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/olpay.css">
+  <link rel="stylesheet" href="/css/experience.css">
+</head>
+<body class="flex items-center justify-center min-h-screen p-3 sm:p-6">
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="copyToast" class="fixed top-6 left-1/2 -translate-x-1/2 z-50 bg-gray-900 text-white text-xs sm:text-sm font-semibold px-4 py-2 rounded-full shadow-2xl flex items-center gap-2 opacity-0 pointer-events-none transform -translate-y-2">
+    <i class="ph ph-check-circle text-green-400 text-base"></i>
+    <span id="toastMsg">নাম্বার কপি হয়েছে!</span>
+  </div>
+
+  <!-- LOADING STATE -->
+  <div id="loadingState" class="flex flex-col items-center bg-white p-8 rounded-2xl shadow-xl max-w-sm w-full text-center">
+    <div class="spinner mb-4"></div>
+    <p class="text-gray-700 font-semibold text-base mb-1">চেকআউট পেজ লোড হচ্ছে...</p>
+    <p class="text-gray-400 text-xs">অনুগ্রহ করে কয়েক সেকেন্ড অপেক্ষা করুন</p>
+  </div>
+
+  <!-- ERROR STATE -->
+  <div id="errorState" class="hidden text-center bg-white p-8 rounded-2xl shadow-xl max-w-md w-full">
+    <div class="w-16 h-16 bg-red-100 text-red-600 rounded-full flex items-center justify-center mx-auto mb-4 text-3xl">
+      <i class="ph ph-warning-circle"></i>
+    </div>
+    <h2 class="text-xl font-bold text-gray-800 mb-2">সেশন ত্রুটি</h2>
+    <p id="errorMessage" class="text-gray-600 text-sm mb-6 leading-relaxed"></p>
+    <a href="/" class="inline-flex items-center justify-center gap-2 px-6 py-2.5 bg-gray-900 text-white font-bold text-sm rounded-xl hover:bg-black transition">
+      হোমপেজে ফিরে যান
+    </a>
+  </div>
+
+  <!-- SELECTION GATEWAY -->
+  <div id="selectionState" class="hidden w-full max-w-4xl bg-white rounded-2xl shadow-2xl overflow-hidden flex flex-col md:flex-row min-h-[560px] border border-slate-200">
+    
+    <!-- Left Side: Order Info -->
+    <div class="w-full md:w-5/12 bg-slate-50 p-6 sm:p-8 border-b md:border-b-0 md:border-r border-slate-200 flex flex-col justify-between">
+      <div>
+        <div class="flex items-center gap-3 mb-6">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-slate-900 to-slate-700 text-white flex items-center justify-center font-black text-lg shadow-sm">
+            OL
+          </div>
+          <div>
+            <p class="text-xs text-slate-500 font-semibold">মার্চেন্ট / প্রতিষ্ঠান</p>
+            <h3 class="font-bold text-slate-800 text-base leading-tight" id="selBusinessName">OLPAY Merchant</h3>
+          </div>
+        </div>
+        
+        <div class="bg-white p-5 rounded-xl border border-slate-200/80 shadow-sm mb-6">
+          <p class="text-xs text-slate-500 mb-1">মোট পরিশোধযোগ্য পরিমাণ</p>
+          <h2 class="text-3xl font-black text-slate-900 font-num">৳<span id="selAmount">0.00</span></h2>
+          <p class="text-[11px] text-emerald-600 font-bold mt-1 flex items-center gap-1">
+            <i class="ph ph-shield-check text-sm"></i> ১০০% সিকিউর পেমেন্ট চ্যানেল
+          </p>
+        </div>
+
+        <div class="space-y-3 text-sm text-slate-600 border-b border-slate-200 pb-4 mb-4">
+          <div class="flex justify-between">
+            <span>প্রোডাক্ট / সার্ভিস</span>
+            <span class="font-semibold text-slate-800" id="selProductName">অর্ডার</span>
+          </div>
+          <div class="flex justify-between">
+            <span>সাবটোটাল</span>
+            <span class="font-semibold text-slate-800 font-num">৳<span class="subAmt">0.00</span></span>
+          </div>
+          <div class="flex justify-between text-xs text-slate-500">
+            <span>কনভেনিয়েন্স ফি</span>
+            <span class="font-semibold text-emerald-600">ফ্রি (৳০.০০)</span>
+          </div>
+        </div>
+
+        <div class="flex justify-between font-bold text-slate-900 text-base">
+          <span>সর্বমোট</span>
+          <span class="font-num text-lg text-blue-600">৳<span class="subAmt">0.00</span></span>
+        </div>
+      </div>
+
+      <div class="mt-6 pt-4 border-t border-slate-200/60 text-[11px] text-slate-500 flex items-center justify-between">
+        <span class="flex items-center gap-1"><i class="ph ph-lock-key"></i> 256-Bit SSL Encrypted</span>
+        <span class="font-semibold text-slate-700">Powered by OLPAY</span>
+      </div>
+    </div>
+
+    <!-- Right Side: Payment Methods -->
+    <div class="w-full md:w-7/12 p-6 sm:p-8 bg-white flex flex-col justify-between">
+      <div>
+        <div class="flex justify-between items-center mb-6">
+          <div>
+            <h3 class="text-xl font-bold text-slate-900">পেমেন্ট মেথড নির্বাচন করুন</h3>
+            <p class="text-xs text-slate-500 mt-0.5">নিচের যেকোনো ওয়ালেট বেছে নিয়ে সহজে পেমেন্ট করুন</p>
+          </div>
+          <img src="/olpay-logo.png" alt="OLPAY" class="h-7 object-contain">
+        </div>
+
+        <!-- MFS Methods Grid -->
+        <div id="mfsGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-3.5 mb-6"></div>
+
+        <div class="bg-blue-50/60 border border-blue-200/80 rounded-xl p-4 text-xs text-blue-800 flex items-start gap-2.5">
+          <i class="ph ph-info text-blue-600 text-lg flex-shrink-0 mt-0.5"></i>
+          <div>
+            <strong>সরাসরি QR স্ক্যান বা সেন্ড মানি:</strong> মেথড সিলেক্ট করলে স্ক্রিনে সরাসরি bKash/Nagad <strong>QR কোড</strong> আসবে। অ্যাপ দিয়ে স্ক্যান করলেই টাকা পাঠানো যাবে।
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-400">
+        <span>সেশন মেয়াদ: <span id="sessionTimerBadge" class="font-bold text-rose-500 font-num">14:59</span></span>
+        <button onclick="location.reload()" class="text-slate-500 hover:text-slate-800 font-medium">রিফ্রেশ করুন</button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- UNIFIED MODERN PGW MODAL (QR + NUMBER) -->
+  <div id="pgwContainer" class="hidden w-full max-w-md mx-auto relative">
+    
+    <div id="pgwCard" class="bg-white rounded-3xl shadow-2xl overflow-hidden border border-slate-200/80 transition-all duration-300">
+      
+      <!-- Branded Header -->
+      <div id="pgwHeaderBg" class="p-5 text-white flex items-center justify-between relative overflow-hidden transition-colors duration-300">
+        <div class="flex items-center gap-3 relative z-10">
+          <div class="w-12 h-12 bg-white rounded-2xl p-2 flex items-center justify-center shadow-md">
+            <img id="pgwLogo" src="/bkash.svg" class="h-8 w-8 object-contain" alt="Wallet Logo">
+          </div>
+          <div>
+            <div class="flex items-center gap-1.5">
+              <h3 id="pgwWalletTitle" class="font-extrabold text-lg leading-none">bKash Payment</h3>
+              <span id="pgwAccountTypeBadge" class="text-[10px] font-bold uppercase bg-white/20 px-2 py-0.5 rounded-full backdrop-blur-sm">Personal</span>
+            </div>
+            <p id="pgwBusinessName" class="text-xs text-white/80 truncate max-w-[180px] mt-0.5">Merchant Name</p>
+          </div>
+        </div>
+
+        <div class="text-right relative z-10">
+          <p class="text-[10px] text-white/75 font-medium uppercase">পরিশোধের পরিমাণ</p>
+          <p class="text-2xl font-black font-num leading-tight">৳<span class="pgwAmt">0</span></p>
+        </div>
+      </div>
+
+      <!-- Mode Selector Tabs (QR vs Number) -->
+      <div class="bg-slate-100 p-1.5 mx-4 mt-4 rounded-xl flex gap-1 text-xs">
+        <button id="tabQrBtn" onclick="switchPgwMode('qr')" class="mode-tab active flex-1 py-2 rounded-lg font-semibold flex items-center justify-center gap-1.5 transition">
+          <i class="ph ph-qr-code text-sm"></i> কিউআর কোড স্ক্যান
+        </button>
+        <button id="tabNumberBtn" onclick="switchPgwMode('number')" class="mode-tab flex-1 py-2 rounded-lg font-semibold flex items-center justify-center gap-1.5 transition text-slate-600">
+          <i class="ph ph-phone-call text-sm"></i> নাম্বার দিয়ে পাঠান
+        </button>
+      </div>
+
+      <!-- PGW Body -->
+      <div class="p-5 sm:p-6">
+        
+        <!-- MODE 1: QR CODE VIEW -->
+        <div id="pgwQrView" class="text-center">
+          <div class="qr-frame mb-3 text-slate-800" id="qrFrameBox">
+            <div class="qr-corner qr-tl"></div>
+            <div class="qr-corner qr-tr"></div>
+            <div class="qr-corner qr-bl"></div>
+            <div class="qr-corner qr-br"></div>
+            
+            <img id="pgwQrImage" src="" class="w-48 h-48 mx-auto rounded-lg object-contain bg-white" alt="Scan to Pay QR Code">
+          </div>
+
+          <p class="text-xs text-slate-700 font-semibold mb-3 flex items-center justify-center gap-1.5" id="pgwScanInstructionText">
+            <i id="scanIcon" class="ph ph-scan text-base text-pink-600"></i>
+            <span id="pgwScanWalletName">বিকাশ</span> অ্যাপের <strong>Send Money → QR আইকন</strong> দিয়ে স্ক্যান করুন
+          </p>
+
+          <!-- Quick Number Bar under QR -->
+          <div id="pgwQuickNumberBox" class="bg-pink-50/60 border border-pink-200 rounded-xl p-3 flex items-center justify-between mb-4 transition-colors">
+            <div class="text-left">
+              <p id="pgwQuickNumberLabel" class="text-[10px] text-pink-600 font-bold uppercase"><span id="pgwWalletNameLabel1">বিকাশ</span> পার্সোনাল নাম্বার (Send Money)</p>
+              <p id="pgwTargetNumber" class="text-base font-extrabold text-slate-900 font-num tracking-wide">01312304166</p>
+            </div>
+            <button id="pgwCopyBtn1" onclick="copyTargetNumber()" class="px-3.5 py-2 bg-pink-600 hover:bg-pink-700 text-white text-xs font-bold rounded-lg flex items-center gap-1.5 shadow-sm transition">
+              <i class="ph ph-copy text-sm"></i> কপি করুন
+            </button>
+          </div>
+        </div>
+
+        <!-- MODE 2: NUMBER VIEW -->
+        <div id="pgwNumberView" class="hidden text-center">
+          <div id="pgwNumberBox" class="bg-pink-50/60 border border-pink-200 rounded-2xl p-5 mb-4 transition-colors">
+            <p id="pgwNumberBoxLabel" class="text-xs text-slate-600 font-semibold mb-1">নিচের <span id="pgwWalletNameLabel2">বিকাশ</span> নাম্বারে <strong>Send Money</strong> করুন</p>
+            <h3 id="pgwTargetNumberLarge" class="text-2xl font-black text-slate-900 font-num tracking-wider my-2">01312304166</h3>
+            
+            <button id="pgwCopyBtn2" onclick="copyTargetNumber()" class="px-4 py-2.5 bg-pink-600 text-white text-xs font-bold rounded-xl hover:bg-pink-700 transition inline-flex items-center gap-1.5 shadow-sm">
+              <i class="ph ph-copy text-sm"></i> নাম্বার কপি করুন
+            </button>
+          </div>
+
+          <!-- Step Instructions -->
+          <div class="text-left text-xs text-slate-600 space-y-2 bg-amber-50/60 border border-amber-200/80 rounded-xl p-3.5 mb-4">
+            <div class="flex items-start gap-2">
+              <span class="w-4 h-4 rounded-full bg-amber-500 text-white font-bold text-[10px] flex items-center justify-center flex-shrink-0 mt-0.5">১</span>
+              <span>আপনার ওয়ালেট অ্যাপ বা USSD ডায়াল করে <strong>Send Money</strong> সিলেক্ট করুন</span>
+            </div>
+            <div class="flex items-start gap-2">
+              <span class="w-4 h-4 rounded-full bg-amber-500 text-white font-bold text-[10px] flex items-center justify-center flex-shrink-0 mt-0.5">২</span>
+              <span>উপরের নাম্বারে ঠিক <strong class="text-slate-900 font-num">৳<span class="pgwAmt">0</span></strong> পাঠিয়ে দিন</span>
+            </div>
+            <div class="flex items-start gap-2">
+              <span class="w-4 h-4 rounded-full bg-amber-500 text-white font-bold text-[10px] flex items-center justify-center flex-shrink-0 mt-0.5">৩</span>
+              <span>টাকা পাঠানো শেষ হলে নিচে আপনার প্রেরক নাম্বারটি দিন</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- SENDER NUMBER INPUT -->
+        <div class="mt-4 pt-4 border-t border-slate-100">
+          <label class="block text-xs font-bold text-slate-700 mb-1.5" id="pgwSenderLabel">
+            যে নাম্বার থেকে টাকা পাঠিয়েছেন (Sender Number):
+          </label>
+          <div class="relative">
+            <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 font-bold text-sm">
+              <i class="ph ph-phone"></i>
+            </span>
+            <input type="tel" id="senderNumberInput" maxlength="11" placeholder="01XXXXXXXXX" class="w-full pl-9 pr-4 py-3 bg-slate-50 border border-slate-300 rounded-xl text-slate-900 font-bold font-num text-center tracking-wider text-base focus:bg-white focus:border-blue-600 outline-none transition shadow-inner">
+          </div>
+          <p class="text-[11px] text-slate-400 text-center mt-1.5">টাকা পাঠানো সম্পন্ন হলে কনফার্ম চাপুন</p>
+        </div>
+
+        <!-- ACTION BUTTONS -->
+        <div class="flex gap-2.5 mt-5">
+          <button onclick="backToSelection()" class="w-1/3 py-3 border border-slate-300 text-slate-700 font-bold text-xs sm:text-sm rounded-xl hover:bg-slate-50 transition">
+            পরিবর্তন
+          </button>
+          <button id="btnPgwConfirm" onclick="submitPgwPayment()" class="w-2/3 py-3 bg-slate-900 text-white font-bold text-xs sm:text-sm rounded-xl hover:bg-black transition shadow-lg flex items-center justify-center gap-2">
+            <span>পেমেন্ট কনফার্ম করুন</span>
+            <i class="ph ph-arrow-right font-bold"></i>
+          </button>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- VERIFYING STATE -->
+  <div id="verifyingState" class="hidden flex-col items-center justify-center p-8 bg-white rounded-3xl shadow-2xl max-w-sm w-full mx-auto text-center border border-slate-100">
+    
+    <!-- Loading View -->
+    <div id="verifyLoadingView" class="w-full">
+      <div class="relative w-24 h-24 mx-auto mb-6">
+        <div class="absolute inset-0 rounded-full border-4 border-blue-100 animate-ping opacity-75"></div>
+        <div class="absolute inset-2 rounded-full border-4 border-blue-300 animate-pulse"></div>
+        <div class="absolute inset-0 flex items-center justify-center">
+          <div class="w-12 h-12 bg-blue-600 rounded-full flex items-center justify-center shadow-lg">
+            <i class="ph ph-spinner-gap text-2xl text-white animate-spin"></i>
+          </div>
+        </div>
+      </div>
+      <h2 class="text-2xl font-black text-slate-900 mb-2">ভেরিফাই করা হচ্ছে...</h2>
+      <p class="text-slate-500 text-xs sm:text-sm mb-6 leading-relaxed">আপনার পেমেন্ট কনফার্মেশনের জন্য অপেক্ষা করা হচ্ছে। পেজটি কাটবেন না।</p>
+      
+      <button id="btnTryAgain" onclick="resetToPGW()" class="hidden w-full py-3 bg-rose-50 text-rose-600 font-bold rounded-xl border border-rose-200 hover:bg-rose-100 text-xs transition">
+        দেরি হচ্ছে? আবার চেক করুন
+      </button>
+    </div>
+
+    <!-- Success View -->
+    <div id="verifySuccessView" class="hidden w-full">
+      <div class="w-20 h-20 mx-auto mb-4 bg-emerald-100 rounded-full flex items-center justify-center shadow-inner">
+        <i class="ph ph-check-fat text-4xl text-emerald-600"></i>
+      </div>
+      <h2 class="text-2xl font-black text-emerald-600 mb-1">পেমেন্ট সফল!</h2>
+      <p class="text-slate-500 text-xs sm:text-sm mb-5">আপনার লেনদেন সফলভাবে সম্পন্ন হয়েছে। রিডাইরেক্ট করা হচ্ছে...</p>
+      <div class="w-full bg-slate-100 rounded-full h-2 overflow-hidden">
+        <div class="bg-emerald-500 h-2 rounded-full w-full animate-pulse"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/pay/pay.js"></script>
+</body>
+</html>

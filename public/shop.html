@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="shortcut icon" href="/favicon.png" type="image/png">
+
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Demo E-Commerce Store | Powered by OLPAY</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+    body { font-family: 'Inter', sans-serif; background-color: #f8fafc; }
+</style>
+  <link rel="stylesheet" href="/css/responsive.css">
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/olpay.css">
+  <link rel="stylesheet" href="/css/experience.css">
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="bg-white border-b border-gray-200 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <div class="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center">
+                    <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path></svg>
+                </div>
+                <span class="font-bold text-xl text-gray-900">TechStore</span>
+            </div>
+            <nav class="hidden md:flex gap-6 text-sm font-medium text-gray-600">
+                <a href="#" class="text-blue-600">Home</a>
+                <a href="#" class="hover:text-blue-600 transition">Shop</a>
+                <a href="#" class="hover:text-blue-600 transition">Categories</a>
+            </nav>
+            <div class="flex items-center gap-4">
+                <div class="text-sm font-medium px-3 py-1 bg-green-100 text-green-700 rounded-full border border-green-200">
+                    OLPAY Demo Mode
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-12 mb-16 text-center">
+        <h1 class="text-4xl md:text-5xl font-extrabold text-gray-900 tracking-tight mb-4">Discover Premium Tech</h1>
+        <p class="text-lg text-gray-500 max-w-2xl mx-auto mb-8">Test the seamless OLPAY checkout experience. Click 'Buy Now' on any product to see the payment gateway in action.</p>
+    </section>
+
+    <!-- Product Grid -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-24">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+            
+            <!-- Product 1 -->
+            <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden group hover:shadow-md transition">
+                <div class="h-64 bg-gray-100 p-6 flex items-center justify-center group-hover:bg-gray-50 transition">
+                    <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500&q=80" alt="Headphones" class="h-full object-contain mix-blend-multiply">
+                </div>
+                <div class="p-6">
+                    <h3 class="font-bold text-lg text-gray-900 mb-1">Wireless Noise-Canceling Headphones</h3>
+                    <p class="text-gray-500 text-sm mb-4">Experience pure sound with active noise cancellation.</p>
+                    <div class="flex items-center justify-between">
+                        <span class="text-2xl font-extrabold text-gray-900">৳ 2,100</span>
+                        <button onclick="startCheckout(2100, 'Wireless Headphones')" class="px-5 py-2.5 bg-blue-600 text-white font-bold rounded-lg hover:bg-blue-700 transition shadow-sm flex items-center gap-2">
+                            Buy Now
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 2 -->
+            <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden group hover:shadow-md transition">
+                <div class="h-64 bg-gray-100 p-6 flex items-center justify-center group-hover:bg-gray-50 transition">
+                    <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500&q=80" alt="Smartwatch" class="h-full object-contain mix-blend-multiply">
+                </div>
+                <div class="p-6">
+                    <h3 class="font-bold text-lg text-gray-900 mb-1">Fitness Smartwatch Series 7</h3>
+                    <p class="text-gray-500 text-sm mb-4">Track your health, heart rate, and notifications on the go.</p>
+                    <div class="flex items-center justify-between">
+                        <span class="text-2xl font-extrabold text-gray-900">৳ 1,250</span>
+                        <button onclick="startCheckout(1250, 'Fitness Smartwatch')" class="px-5 py-2.5 bg-blue-600 text-white font-bold rounded-lg hover:bg-blue-700 transition shadow-sm flex items-center gap-2">
+                            Buy Now
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 3 -->
+            <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden group hover:shadow-md transition">
+                <div class="h-64 bg-gray-100 p-6 flex items-center justify-center group-hover:bg-gray-50 transition">
+                    <img src="https://images.unsplash.com/photo-1593640408182-31c70c8268f5?w=500&q=80" alt="Keyboard" class="h-full object-contain mix-blend-multiply">
+                </div>
+                <div class="p-6">
+                    <h3 class="font-bold text-lg text-gray-900 mb-1">Mechanical Gaming Keyboard</h3>
+                    <p class="text-gray-500 text-sm mb-4">RGB backlit with tactile switches for pro gamers.</p>
+                    <div class="flex items-center justify-between">
+                        <span class="text-2xl font-extrabold text-gray-900">৳ 699</span>
+                        <button onclick="startCheckout(699, 'Gaming Keyboard')" class="px-5 py-2.5 bg-blue-600 text-white font-bold rounded-lg hover:bg-blue-700 transition shadow-sm flex items-center gap-2">
+                            Buy Now
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Overlay Loader -->
+    <div id="loader" class="fixed inset-0 bg-white bg-opacity-80 z-50 hidden flex-col items-center justify-center">
+        <div class="w-12 h-12 border-4 border-gray-200 border-t-blue-600 rounded-full animate-spin mb-4"></div>
+        <p class="text-lg font-bold text-gray-800">Redirecting to Secure Gateway...</p>
+        <p class="text-sm text-gray-500 mt-1">Powered by OLPAY</p>
+    </div>
+
+    <script>
+        async function startCheckout(amount, name) {
+            document.getElementById('loader').classList.remove('hidden');
+            document.getElementById('loader').style.display = 'flex';
+            
+            try {
+                // Call the demo session endpoint
+                const res = await fetch('/api/demo/session', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ amount, product_name: name })
+                });
+                
+                const data = await res.json();
+                
+                if (data.session_id) {
+                    // Redirect to payment page
+                    window.location.href = '/pay/?id=' + data.session_id;
+                } else {
+                    alert('Error starting checkout. Please try again.');
+                    document.getElementById('loader').classList.add('hidden');
+                }
+            } catch (err) {
+                console.error(err);
+                alert('Network Error.');
+                document.getElementById('loader').classList.add('hidden');
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,416 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#F9FAFB">
+
+    <!-- HEADER -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="#0F1923"
+        android:orientation="vertical"
+        android:paddingLeft="20dp"
+        android:paddingRight="20dp"
+        android:paddingTop="32dp"
+        android:paddingBottom="20dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <ImageView
+                android:id="@+id/ivLogo"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:src="@mipmap/ic_launcher"
+                android:scaleType="fitCenter"
+                android:layout_marginEnd="12dp"/>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="OLPAY"
+                    android:textColor="#FFFFFF"
+                    android:textSize="20sp"
+                    android:textStyle="bold"
+                    android:letterSpacing="0.05"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Payment Verification System"
+                    android:textColor="#8899A6"
+                    android:textSize="11sp"
+                    android:layout_marginTop="1dp"/>
+            </LinearLayout>
+
+            <!-- Live Status badge -->
+            <LinearLayout
+                android:id="@+id/statusCard"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:background="#1A2730"
+                android:paddingLeft="10dp"
+                android:paddingRight="10dp"
+                android:paddingTop="5dp"
+                android:paddingBottom="5dp">
+
+                <View
+                    android:id="@+id/tvStatusDot"
+                    android:layout_width="7dp"
+                    android:layout_height="7dp"
+                    android:background="@drawable/bg_live_dot"
+                    android:layout_marginEnd="6dp"/>
+
+                <TextView
+                    android:id="@+id/tvStatus"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Active"
+                    android:textColor="#10B981"
+                    android:textSize="11sp"
+                    android:textStyle="bold"/>
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Version -->
+        <TextView
+            android:id="@+id/tvVersion"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="v1.5"
+            android:textColor="#4A5568"
+            android:textSize="10sp"/>
+    </LinearLayout>
+
+    <!-- Permission status bar -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="#F0FDF4"
+        android:paddingLeft="20dp"
+        android:paddingRight="20dp"
+        android:paddingTop="8dp"
+        android:paddingBottom="8dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/tvPermissionStatus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="SMS permission granted"
+            android:textSize="12sp"
+            android:textColor="#059669"
+            android:textStyle="bold"/>
+    </LinearLayout>
+
+    <!-- SCROLLABLE CONTENT -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingLeft="16dp"
+            android:paddingRight="16dp"
+            android:paddingTop="16dp"
+            android:paddingBottom="24dp">
+
+            <!-- HOW IT WORKS CARD -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_card_white"
+                android:orientation="vertical"
+                android:padding="16dp"
+                android:layout_marginBottom="12dp"
+                android:elevation="2dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="SMS Auto-Verification"
+                    android:textStyle="bold"
+                    android:textSize="14sp"
+                    android:textColor="#111827"
+                    android:layout_marginBottom="6dp"/>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="This app reads incoming bKash, Nagad, Rocket, Upay and Pocket payment SMS and automatically verifies payments. No personal, OTP or bank SMS is accessed."
+                    android:textSize="12sp"
+                    android:textColor="#6B7280"
+                    android:lineSpacingMultiplier="1.4"/>
+
+                <!-- MFS Brand row -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginTop="12dp"
+                    android:gravity="start">
+
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="bKash" android:textSize="11sp" android:textStyle="bold"
+                        android:background="@drawable/tag_pink" android:textColor="#FFFFFF"
+                        android:paddingLeft="9dp" android:paddingRight="9dp"
+                        android:paddingTop="3dp" android:paddingBottom="3dp"
+                        android:layout_marginEnd="6dp"/>
+
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="Nagad" android:textSize="11sp" android:textStyle="bold"
+                        android:background="@drawable/tag_orange" android:textColor="#FFFFFF"
+                        android:paddingLeft="9dp" android:paddingRight="9dp"
+                        android:paddingTop="3dp" android:paddingBottom="3dp"
+                        android:layout_marginEnd="6dp"/>
+
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="Rocket" android:textSize="11sp" android:textStyle="bold"
+                        android:background="@drawable/tag_purple" android:textColor="#FFFFFF"
+                        android:paddingLeft="9dp" android:paddingRight="9dp"
+                        android:paddingTop="3dp" android:paddingBottom="3dp"
+                        android:layout_marginEnd="6dp"/>
+
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="Upay" android:textSize="11sp" android:textStyle="bold"
+                        android:background="@drawable/tag_blue" android:textColor="#FFFFFF"
+                        android:paddingLeft="9dp" android:paddingRight="9dp"
+                        android:paddingTop="3dp" android:paddingBottom="3dp"
+                        android:layout_marginEnd="6dp"/>
+
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="Pocket" android:textSize="11sp" android:textStyle="bold"
+                        android:background="@drawable/tag_teal" android:textColor="#FFFFFF"
+                        android:paddingLeft="9dp" android:paddingRight="9dp"
+                        android:paddingTop="3dp" android:paddingBottom="3dp"/>
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- CONFIGURATION CARD -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_card_white"
+                android:orientation="vertical"
+                android:padding="16dp"
+                android:layout_marginBottom="12dp"
+                android:elevation="2dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Configuration"
+                    android:textStyle="bold"
+                    android:textSize="14sp"
+                    android:textColor="#111827"
+                    android:layout_marginBottom="14dp"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Server URL"
+                    android:textSize="12sp"
+                    android:textColor="#374151"
+                    android:textStyle="bold"
+                    android:layout_marginBottom="6dp"/>
+
+                <EditText
+                    android:id="@+id/etServerUrl"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:hint="https://yourserver.com/api/v1/sms-sync"
+                    android:background="@drawable/bg_input_clean"
+                    android:paddingLeft="12dp"
+                    android:paddingRight="12dp"
+                    android:textSize="13sp"
+                    android:textColor="#111827"
+                    android:inputType="textUri"
+                    android:singleLine="true"
+                    android:layout_marginBottom="14dp"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Merchant API Key"
+                    android:textSize="12sp"
+                    android:textColor="#374151"
+                    android:textStyle="bold"
+                    android:layout_marginBottom="6dp"/>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:layout_marginBottom="16dp">
+
+                    <EditText
+                        android:id="@+id/etApiKey"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:hint="olpay_live_..."
+                        android:background="@drawable/bg_input_clean"
+                        android:paddingLeft="12dp"
+                        android:paddingRight="12dp"
+                        android:textSize="13sp"
+                        android:textColor="#111827"
+                        android:inputType="textPassword"
+                        android:singleLine="true"/>
+
+                    <Button
+                        android:id="@+id/btnToggleApiKey"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Show"
+                        android:textSize="12sp"
+                        android:textColor="#2563EB"
+                        android:background="@android:color/transparent"
+                        android:paddingLeft="12dp"
+                        android:paddingRight="4dp"/>
+                </LinearLayout>
+
+                <Button
+                    android:id="@+id/btnSave"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:text="Save Settings"
+                    android:textColor="#FFFFFF"
+                    android:textStyle="bold"
+                    android:textSize="14sp"
+                    android:background="@drawable/bg_btn_primary_clean"
+                    android:layout_marginBottom="8dp"
+                    android:textAllCaps="false"/>
+
+                <Button
+                    android:id="@+id/btnTest"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:text="Test Connection"
+                    android:textColor="#2563EB"
+                    android:textStyle="bold"
+                    android:textSize="14sp"
+                    android:background="@drawable/bg_btn_secondary_clean"
+                    android:layout_marginBottom="8dp"
+                    android:textAllCaps="false"/>
+
+                <Button
+                    android:id="@+id/btnMerchantDashboard"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:text="Open Merchant Dashboard"
+                    android:textColor="#FFFFFF"
+                    android:textStyle="bold"
+                    android:textSize="14sp"
+                    android:background="@drawable/bg_btn_primary_clean"
+                    android:textAllCaps="false"/>
+            </LinearLayout>
+
+            <!-- LIVE LOG CARD -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_card_white"
+                android:orientation="vertical"
+                android:padding="16dp"
+                android:layout_marginBottom="12dp"
+                android:elevation="2dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:layout_marginBottom="10dp">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Live Activity Log"
+                        android:textStyle="bold"
+                        android:textSize="14sp"
+                        android:textColor="#111827"/>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="LIVE"
+                        android:textSize="10sp"
+                        android:textColor="#10B981"
+                        android:textStyle="bold"
+                        android:background="#ECFDF5"
+                        android:paddingLeft="8dp"
+                        android:paddingRight="8dp"
+                        android:paddingTop="3dp"
+                        android:paddingBottom="3dp"/>
+                </LinearLayout>
+
+                <ScrollView
+                    android:id="@+id/logScrollView"
+                    android:layout_width="match_parent"
+                    android:layout_height="160dp"
+                    android:background="#111827"
+                    android:padding="12dp">
+
+                    <TextView
+                        android:id="@+id/tvLogArea"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="[SYS] OLPAY initialized.\n[SYS] Awaiting MFS SMS..."
+                        android:textColor="#6EE7B7"
+                        android:textSize="11sp"
+                        android:fontFamily="monospace"
+                        android:lineSpacingMultiplier="1.5"/>
+                </ScrollView>
+            </LinearLayout>
+
+            <!-- PRIVACY CARD -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_card_white"
+                android:orientation="vertical"
+                android:padding="14dp"
+                android:elevation="2dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Privacy Guarantee"
+                    android:textStyle="bold"
+                    android:textSize="13sp"
+                    android:textColor="#111827"
+                    android:layout_marginBottom="6dp"/>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Only MFS payment SMS are filtered. No OTP, personal, or banking messages are read. No SMS content is stored or shared externally."
+                    android:textSize="12sp"
+                    android:textColor="#6B7280"
+                    android:lineSpacingMultiplier="1.4"/>
+            </LinearLayout>
+
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

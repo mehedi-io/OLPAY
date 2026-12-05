@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="shortcut icon" href="/favicon.png" type="image/png">
+
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>যোগাযোগ — OLPAY</title>
+<rect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%23101827%22/><text x=%2250%22 y=%2266%22 font-size=%2254%22 text-anchor=%22middle%22 fill=%22%23C98A2E%22 font-family=%22sans-serif%22 font-weight=%22700%22>O</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/tokens.css">
+<link rel="stylesheet" href="/css/landing.css">
+<style>
+  .contact-wrap { max-width: 580px; margin: 0 auto; padding: 72px 24px 100px; }
+  .contact-wrap h1 { font-family: var(--font-bn); font-size: 30px; margin: 0 0 10px; }
+  .contact-wrap .sub { font-size: 15px; color: #4B5363; line-height: 1.7; margin: 0 0 36px; font-family: var(--font-bn); }
+  .contact-form { display: flex; flex-direction: column; gap: 16px; }
+  .contact-form label { font-size: 13px; font-weight: 600; color: #3B4356; display: flex; flex-direction: column; gap: 6px; font-family: var(--font-bn); }
+  .contact-form input, .contact-form textarea, .contact-form select {
+    font-family: var(--font-body); font-size: 14.5px; padding: 11px 14px;
+    border: 1.5px solid var(--line); border-radius: 9px; outline: none; color: var(--ink);
+    transition: border-color .15s;
+  }
+  .contact-form input:focus, .contact-form textarea:focus, .contact-form select:focus { border-color: var(--gold); }
+  .contact-form textarea { resize: vertical; min-height: 120px; }
+  .contact-form .submit-btn { margin-top: 4px; }
+  .contact-success { background: var(--teal-soft); color: var(--teal); padding: 14px 16px; border-radius: 10px; font-size: 14px; font-family: var(--font-bn); display: none; }
+  .contact-info { margin-top: 48px; border-top: 1px solid var(--line); padding-top: 32px; display: flex; flex-direction: column; gap: 12px; }
+  .contact-info a { color: var(--gold); text-decoration: none; }
+  .contact-info a:hover { text-decoration: underline; }
+  .ci-item { display: flex; gap: 12px; align-items: flex-start; font-size: 14px; color: #4B5363; font-family: var(--font-bn); }
+  .ci-icon { font-size: 18px; flex: none; }
+</style>
+  <link rel="stylesheet" href="/css/responsive.css">
+  <link rel="stylesheet" href="/css/olpay.css">
+  <link rel="stylesheet" href="/css/experience.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-row">
+    <a href="/" class="brand"><img src="/olpay-logo.png" alt="OLPAY" class="brand-logo"></a>
+    <nav class="main-nav">
+      <a href="/#how" class="bn">কীভাবে কাজ করে</a>
+      <a href="/#pricing" class="bn">প্রাইসিং</a>
+      <a href="/docs.html" class="bn">API ডকস</a>
+    </nav>
+    <div class="header-cta">
+      <a href="/dashboard/#login" class="btn btn-ghost bn">লগইন</a>
+      <a href="/dashboard/#register" class="btn btn-primary bn">শুরু করুন</a>
+    </div>
+  </div>
+</header>
+
+<div class="contact-wrap">
+  <p class="eyebrow bn">সহায়তা ও যোগাযোগ</p>
+  <h1>আমাদের সাথে যোগাযোগ করুন</h1>
+  <p class="sub">Business প্ল্যান, কাস্টম ইন্টিগ্রেশন, সেটআপ সহায়তা বা যেকোনো প্রশ্নের জন্য আমাদের লিখুন। সাধারণত ১ কার্যদিবসের মধ্যে উত্তর দেওয়া হয়।</p>
+
+  <div id="contactSuccess" class="contact-success">
+    ✓ আপনার বার্তা পাঠানো হয়েছে। শীঘ্রই আমরা যোগাযোগ করব।
+  </div>
+
+  <form id="contactForm" class="contact-form" onsubmit="handleContact(event)">
+    <label>
+      আপনার নাম *
+      <input type="text" name="name" placeholder="মোঃ রাহেল হোসাইন" required>
+    </label>
+    <label>
+      ইমেইল ঠিকানা *
+      <input type="email" name="email" placeholder="rahel@example.com" required>
+    </label>
+    <label>
+      বিষয়
+      <select name="subject">
+        <option value="general">সাধারণ প্রশ্ন</option>
+        <option value="integration">ইন্টিগ্রেশন সহায়তা</option>
+        <option value="pricing">প্রাইসিং ও প্ল্যান</option>
+        <option value="bug">বাগ রিপোর্ট</option>
+        <option value="enterprise">Enterprise / কাস্টম প্ল্যান</option>
+      </select>
+    </label>
+    <label>
+      বার্তা *
+      <textarea name="message" placeholder="আপনার প্রশ্ন বা বিষয় বিস্তারিত লিখুন…" required></textarea>
+    </label>
+    <button class="btn btn-primary btn-lg submit-btn bn" type="submit">বার্তা পাঠান</button>
+  </form>
+
+  <div class="contact-info bn">
+    <div class="ci-item"><span class="ci-icon">✉️</span><span>ইমেইল: <a href="mailto:hello@olpay.example">hello@olpay.example</a></span></div>
+    <div class="ci-item"><span class="ci-icon">⏰</span><span>সাধারণত ১ কার্যদিবসের মধ্যে উত্তর পাবেন</span></div>
+    <div class="ci-item"><span class="ci-icon">📖</span><span>সরাসরি সমাধান খুঁজছেন? <a href="/docs.html">API ডকস দেখুন</a></span></div>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap footer-bottom bn">© ২০২৬ OLPAY। এই প্রোডাক্ট একটি ডেমো/স্টার্টার কোডবেস।</div>
+</footer>
+
+<script>
+function handleContact(e) {
+  e.preventDefault();
+  const btn = e.target.querySelector("button[type=submit]");
+  btn.disabled = true;
+  btn.textContent = "পাঠানো হচ্ছে…";
+  // In production, replace this with a real API call to your backend or email service.
+  setTimeout(() => {
+    document.getElementById("contactForm").reset();
+    document.getElementById("contactSuccess").style.display = "block";
+    btn.disabled = false;
+    btn.textContent = "বার্তা পাঠান";
+    document.getElementById("contactSuccess").scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }, 800);
+}
+</script>
+</body>
+</html>

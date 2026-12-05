@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="shortcut icon" href="/favicon.png" type="image/png">
+
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OLPAY — Personal নাম্বারে পেমেন্ট অটো ভেরিফিকেশন</title>
+<meta name="description" content="bKash, Nagad, Rocket ও Upay-এর personal, agent বা merchant নাম্বারে আসা পেমেন্ট OLPAY অটো ভেরিফাই করে। Merchant account ছাড়াই অর্ডার অটোমেট করুন।">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/tokens.css">
+<link rel="stylesheet" href="/css/landing.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+  <link rel="stylesheet" href="/css/olpay.css">
+  <link rel="stylesheet" href="/css/experience.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-row">
+    <a href="/" class="brand">
+      <img src="/olpay-logo.png" alt="OLPAY" class="brand-logo">
+    </a>
+    <nav class="main-nav">
+      <a href="#how">কীভাবে কাজ করে</a>
+      <a href="#methods">পেমেন্ট মেথড</a>
+      <a href="#app">অ্যান্ড্রয়েড অ্যাপ</a>
+      <a href="#pricing">প্রাইসিং</a>
+      <a href="/docs.html">ডেভেলপার</a>
+      <a href="#faq">FAQ</a>
+      <a href="/pay/?demo=1">ডেমো</a>
+    </nav>
+    <div class="header-cta">
+      <a href="/auth.html#login" class="btn btn-ghost">লগইন</a>
+      <a href="/auth.html#register" class="btn btn-primary">শুরু করুন</a>
+      <button class="nav-hamburger" id="navHamburger" aria-label="মেনু খুলুন">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Mobile nav overlay -->
+<div class="mobile-nav-backdrop" id="mobileNavBackdrop"></div>
+<nav class="mobile-nav-panel" id="mobileNavPanel">
+  <button class="close-nav" id="closeNav" aria-label="মেনু বন্ধ করুন">✕</button>
+  <a href="#how" class="bn">কীভাবে কাজ করে</a>
+  <a href="#methods" class="bn">পেমেন্ট মেথড</a>
+  <a href="#app" class="bn">অ্যান্ড্রয়েড অ্যাপ</a>
+  <a href="#pricing" class="bn">প্রাইসিং</a>
+  <a href="/docs.html" class="bn">ডেভেলপার</a>
+  <a href="#faq" class="bn">FAQ</a>
+  <a href="/pay/?demo=1" class="bn">ডেমো</a>
+  <a href="/auth.html#login" class="btn btn-ghost bn" style="margin-top:12px;">লগইন</a>
+  <a href="/auth.html#register" class="btn btn-primary bn">শুরু করুন</a>
+</nav>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow bn animate-fade-up" data-home-setting="homepage_hero_eyebrow">৭৫০+ ব্যবসা ব্যবহার করছে</p>
+        <h1 class="bn animate-fade-up delay-1" data-home-setting="homepage_hero_title">আপনার নিজের bKash, Nagad নাম্বারেই টাকা আসুক —<br><span class="hl">ভেরিফিকেশন</span> আমরা করি।</h1>
+        <p class="lead bn animate-fade-up delay-2" data-home-setting="homepage_hero_description">কাস্টমার personal, agent বা merchant যেকোনো নাম্বারে পাঠাক, OLPAY amount, session আর duplicate TrxID মিলিয়ে অর্ডার অটো কনফার্ম করে। Screenshot দেখে ম্যানুয়াল চেক করার দরকার নেই।</p>
+        <div class="hero-actions animate-fade-up delay-3">
+          <a href="/auth.html#register" class="btn btn-primary btn-lg">ফ্রি অ্যাকাউন্ট খুলুন</a>
+          <a href="/pay/?demo=1" class="btn btn-outline btn-lg">লাইভ ডেমো দেখুন</a>
+        </div>
+        <p class="hero-note bn" data-home-setting="homepage_hero_note">কার্ড লাগবে না · সেটআপ সহায়তা ফ্রি · Per-transaction ফি নেই</p>
+      </div>
+
+      <div class="hero-visual" aria-hidden="true">
+        <div class="hero-network">
+          <span class="network-line network-line-a"></span>
+          <span class="network-line network-line-b"></span>
+          <span class="network-line network-line-c"></span>
+          <span class="network-line network-line-d"></span>
+          <span class="network-pulse network-pulse-a"></span>
+          <span class="network-pulse network-pulse-b"></span>
+          <span class="network-pulse network-pulse-c"></span>
+        </div>
+        <div class="hero-orbit hero-orbit-one"></div>
+        <div class="hero-orbit hero-orbit-two"></div>
+        <div class="hero-hub">
+          <span class="hero-hub-ring"></span>
+          <span class="hero-hub-mark">O</span>
+          <small>PAYMENT<br>NETWORK</small>
+        </div>
+        <div class="hero-float-card hero-float-card-top">
+          <span class="hero-float-icon">৳</span>
+          <span><b>Payment received</b><small>Just now · Verified</small></span>
+          <strong>+৳1,250</strong>
+        </div>
+        <div class="hero-float-card hero-float-card-bottom">
+          <span class="hero-mini-pulse"></span>
+          <span><b>OLPAY Security</b><small>Protected workflow</small></span>
+        </div>
+        <div class="hero-orb hero-orb-orange"></div>
+        <div class="hero-orb hero-orb-blue"></div>
+        <div class="wallet-orbit wallet-orbit-one">
+          <div class="wallet-logo-card wallet-bkash">
+            <img src="/bkash.svg" alt="bKash">
+            <span>bKash</span>
+          </div>
+        </div>
+        <div class="wallet-orbit wallet-orbit-two">
+          <div class="wallet-logo-card wallet-nagad">
+            <img src="/nagad.svg" alt="Nagad">
+            <span>Nagad</span>
+          </div>
+        </div>
+        <div class="wallet-orbit wallet-orbit-three">
+          <div class="wallet-logo-card wallet-rocket">
+            <img src="/rocket.svg" alt="Rocket">
+            <span>Rocket</span>
+          </div>
+        </div>
+        <div class="wallet-orbit wallet-orbit-four">
+          <div class="wallet-logo-card wallet-upay">
+            <img src="/upay.svg" alt="Upay">
+            <span>Upay</span>
+          </div>
+        </div>
+        <div class="wallet-orbit wallet-orbit-five">
+          <div class="wallet-logo-card wallet-pocket">
+            <img src="/pocket.svg" alt="Pocket">
+            <span>Pocket</span>
+          </div>
+        </div>
+        <div class="phone">
+          <div class="phone-notch"></div>
+          <div class="phone-screen">
+            <div class="sms-bubble" id="smsBubble">
+              <div class="sms-head">
+                <span class="sms-app">bKash</span>
+                <span class="sms-time">এখন</span>
+              </div>
+              <p class="sms-text">আপনি TK 1,250.00 পেয়েছেন প্রেরক 017XXXXXXXX থেকে। TrxID BKS8H2A9QF।</p>
+            </div>
+            <div class="verify-card" id="verifyCard">
+              <div class="verify-row">
+                <span class="dot"></span>
+                <span class="bn">Amount মিলছে</span>
+                <span class="check">৳ 1,250.00</span>
+              </div>
+              <div class="verify-row">
+                <span class="dot"></span>
+                <span class="bn">Session সক্রিয়</span>
+                <span class="check">04:52</span>
+              </div>
+              <div class="verify-row" id="trxRow">
+                <span class="dot dot-pending" id="trxDot"></span>
+                <span class="bn">TrxID চেক হচ্ছে</span>
+                <span class="check" id="trxCheck">…</span>
+              </div>
+              <div class="verify-result" id="verifyResult">
+                <span class="badge-verified bn">✓ ভেরিফাইড</span>
+                <span class="bn">অর্ডার #OL-3042 আপডেট হয়েছে</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS BAR -->
+  <section class="statsbar">
+    <div class="wrap statsbar-row">
+      <div class="stat-item">
+        <p class="stat-num" id="stat-total-trx">১,৮৪,০০০+</p>
+        <p class="stat-label bn">ভেরিফাইড পেমেন্ট</p>
+      </div>
+      <div class="stat-item">
+        <p class="stat-num" id="stat-total-revenue">৳৭.২কোটি+</p>
+        <p class="stat-label bn">লেনদেনের পরিমাণ</p>
+      </div>
+      <div class="stat-item">
+        <p class="stat-num" id="stat-total-merchants">৭৫০+</p>
+        <p class="stat-label bn">সক্রিয় ব্যবসা</p>
+      </div>
+      <div class="stat-item">
+        <p class="stat-num">৯৯.৫%+</p>
+        <p class="stat-label bn">আপটাইম টার্গেট</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOGO MARQUEE -->
+  <section class="marquee-wrap" aria-hidden="true">
+    <div class="marquee-track">
+      <span>The Fabric Loft</span><span>QuickCart BD</span><span>Anwar Digital Store</span><span>SMM ProMax</span><span>Bindu Courses</span><span>PixelForge Agency</span><span>Sylhet Grocery Mart</span><span>Nurjahan Boutique</span><span>CodeBari Solutions</span><span>Dhaka Gadget Hub</span><span>EventNest BD</span><span>Rongdhonu Prints</span>
+      <span>The Fabric Loft</span><span>QuickCart BD</span><span>Anwar Digital Store</span><span>SMM ProMax</span><span>Bindu Courses</span><span>PixelForge Agency</span><span>Sylhet Grocery Mart</span><span>Nurjahan Boutique</span><span>CodeBari Solutions</span><span>Dhaka Gadget Hub</span><span>EventNest BD</span><span>Rongdhonu Prints</span>
+    </div>
+  </section>
+
+  <!-- ACCOUNT TYPES -->
+  <section class="account-types">
+    <div class="wrap account-grid">
+      <div>
+        <p class="eyebrow bn">অ্যাকাউন্ট টাইপ</p>
+        <h2 class="section-title bn">Personal, Agent ও Merchant — তিন ধরনের নাম্বারেই</h2>
+        <p class="bn body-text">প্রচলিত payment gateway কাস্টমারের checkout প্রসেস করে এবং merchant settlement আর্কিটেকচার লাগে। OLPAY আলাদাভাবে কাজ করে — কাস্টমার সরাসরি আপনার bKash, Nagad, Rocket বা Upay-এর personal, agent অথবা merchant নাম্বারে টাকা পাঠায়, আর সিস্টেম amount ও session মিলিয়ে অর্ডার ভেরিফাই করে। ছোট দোকান, এজেন্ট পয়েন্ট, SMM panel বা ডিজিটাল প্রোডাক্ট বিক্রেতা — যেকোনো নাম্বারে টাকা আসুক, ভেরিফিকেশন এক জায়গাতেই রাখা যায়।</p>
+        <div class="hero-actions">
+          <a href="#pricing" class="btn btn-outline">প্রাইসিং দেখুন</a>
+          <a href="/contact.html" class="btn btn-ghost">যোগাযোগ করুন</a>
+        </div>
+      </div>
+      <div class="account-visual">
+        <div class="acc-card">
+          <span class="acc-tag acc-tag-personal bn">Personal</span>
+          <p class="bn">ব্যক্তিগত bKash/Nagad নাম্বার — merchant অনুমোদন ছাড়াই শুরু করা যায়</p>
+        </div>
+        <div class="acc-card">
+          <span class="acc-tag acc-tag-agent bn">Agent</span>
+          <p class="bn">অপারেটরের অনুমোদিত এজেন্ট পয়েন্ট নাম্বার</p>
+        </div>
+        <div class="acc-card">
+          <span class="acc-tag acc-tag-merchant bn">Merchant</span>
+          <p class="bn">অফিসিয়ালি নিবন্ধিত মার্চেন্ট নাম্বার — একই ড্যাশবোর্ডে</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section id="how" class="how">
+    <div class="wrap">
+      <p class="eyebrow bn">কীভাবে কাজ করে</p>
+      <h2 class="section-title bn">কাস্টমারের পেমেন্ট থেকে অর্ডার কনফার্ম — ৫ ধাপে</h2>
+      <ol class="steps">
+        <li>
+          <span class="step-no">০১</span>
+          <div>
+            <h3 class="bn">চেকআউট শুরু</h3>
+            <p class="bn">কাস্টমার আপনার সাইট, পেমেন্ট লিংক বা প্যানেল থেকে অর্ডারের amount নিয়ে OLPAY পেমেন্ট পেজে আসে।</p>
+          </div>
+        </li>
+        <li>
+          <span class="step-no">০২</span>
+          <div>
+            <h3 class="bn">মেথড ও সেশন</h3>
+            <p class="bn">bKash/Nagad/Rocket/Upay বেছে নিলে নির্দিষ্ট amount ও সময়সীমার একটা session তৈরি হয়।</p>
+          </div>
+        </li>
+        <li>
+          <span class="step-no">০৩</span>
+          <div>
+            <h3 class="bn">পেমেন্ট পাঠায়</h3>
+            <p class="bn">Merchant নাম্বার থাকলে কাস্টমার অফিসিয়াল ওয়ালেট পেজেই পেমেন্ট শেষ করে; personal/agent হলে গাইডেড পেজে নাম্বার ও amount দেখানো হয়।</p>
+          </div>
+        </li>
+        <li>
+          <span class="step-no">০৪</span>
+          <div>
+            <h3 class="bn">অটো ভেরিফিকেশন</h3>
+            <p class="bn">Amount, session ও TrxID মিলিয়ে সিস্টেম যাচাই করে। ডুপ্লিকেট বা ভুল amount সাথে সাথে reject হয়।</p>
+          </div>
+        </li>
+        <li>
+          <span class="step-no">০৫</span>
+          <div>
+            <h3 class="bn">অর্ডার কনফার্ম</h3>
+            <p class="bn">Verify হলে webhook দিয়ে আপনার সিস্টেমে অর্ডার/ব্যালেন্স তখনই আপডেট হয় — কাউকে অ্যাপ খুলে খুঁজতে হয় না।</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- CHECKLIST / GUIDE -->
+  <section class="guide">
+    <div class="wrap">
+      <p class="eyebrow bn">টুল বাছাইয়ের সময় যা দেখবেন</p>
+      <h2 class="section-title bn">শুধু মেথড লিস্ট নয় — এই ৮টা বিষয়ও মেলান</h2>
+      <div class="guide-grid">
+        <div class="guide-item">
+          <h3 class="bn">Security</h3>
+          <p class="bn">API key ব্যাকএন্ডে রাখুন, 2FA চালু রাখুন, কাস্টমার ডেটা এনক্রিপ্টেড স্টোরেজে রাখুন — ফ্রন্টএন্ড থেকে সরাসরি paid মার্ক করা যাবে না।</p>
+        </div>
+        <div class="guide-item">
+          <h3 class="bn">Payment Methods</h3>
+          <p class="bn">বাংলাদেশের কাস্টমার আগে bKash ও Nagad চায়, তারপর Rocket ও Upay। এক চেকআউটেই সব দেখানো ভালো।</p>
+        </div>
+        <div class="guide-item">
+          <h3 class="bn">ফি মডেল</h3>
+          <p class="bn">প্রতি লেনদেনে শতাংশ কাটা বনাম ফ্ল্যাট সাবস্ক্রিপশন — মডেল আলাদা। OLPAY-তে hidden settlement hold নেই।</p>
+        </div>
+        <div class="guide-item">
+          <h3 class="bn">Installation</h3>
+          <p class="bn">WordPress/WooCommerce, Laravel SDK, PHP library, WHMCS, Perfex, SMM module ও REST API — রেডি ইন্টিগ্রেশন থাকা দরকার।</p>
+        </div>
+        <div class="guide-item">
+          <h3 class="bn">Support</h3>
+          <p class="bn">সেটআপ ও ইন্টিগ্রেশনে বাংলা সাপোর্ট জরুরি — লাইভ চ্যাট থেকে ইনস্টল-হেল্প পর্যন্ত।</p>
+        </div>
+        <div class="guide-item">
+          <h3 class="bn">Fraud Protection</h3>
+          <p class="bn">পুরনো TrxID reuse, ভুল amount, expired session ও শুধু screenshot-প্রুফ — এসব ব্লক না করলে অটোমেশন নিজেই ঝুঁকি হয়ে যায়।</p>
+        </div>
+        <div class="guide-item">
+          <h3 class="bn">Speed</h3>
+          <p class="bn">পেমেন্ট পেজ ধীর হলে কাস্টমার মাঝপথে ছেড়ে যায় — হালকা hosted page ও দ্রুত verify রেসপন্স চেকআউট সম্পন্ন রাখে।</p>
+        </div>
+        <div class="guide-item">
+          <h3 class="bn">Scalability</h3>
+          <p class="bn">ওয়েবসাইট না থাকলেও custom payment link দিয়ে Facebook বা WhatsApp থেকে অর্ডার নেওয়া যায়, পরে API দিয়ে স্কেল করা যায়।</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- USE CASES -->
+  <section class="usecases">
+    <div class="wrap">
+      <p class="eyebrow bn">কাদের জন্য</p>
+      <h2 class="section-title bn">যারা personal বা agent নাম্বারে টাকা নেন, কিন্তু ম্যানুয়াল চেকিং চালাতে চান না</h2>
+      <p class="bn body-text" style="max-width:62ch;">Ecommerce সাইট, Facebook/WhatsApp সেলার, SMM panel, ডিজিটাল প্রোডাক্ট, অনলাইন কোর্স এবং এজেন্সি ইনভয়েসিং — merchant account ছাড়াই যারা bKash/Nagad দিয়ে বিক্রি করেন, তাদের জন্য OLPAY বানানো।</p>
+      <div class="tag-row bn">
+        <span>Ecommerce</span><span>Facebook Seller</span><span>WhatsApp Business</span><span>SMM Panel</span><span>Digital Product</span><span>Online Course</span><span>Agency Invoice</span><span>Event Registration</span><span>Subscription SaaS</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- CUSTOM PAYMENT LINK -->
+  <section class="paylink">
+    <div class="wrap paylink-grid">
+      <div class="paylink-visual">
+        <div class="link-card">
+          <p class="link-card-label bn">পণ্যের নাম</p>
+          <p class="link-card-value bn">Digital Marketing Course — Batch 5</p>
+          <p class="link-card-label bn">মূল্য</p>
+          <p class="link-card-value">৳২,৫০০</p>
+          <div class="link-card-btn bn">পেমেন্ট লিংক তৈরি করুন →</div>
+        </div>
+      </div>
+      <div>
+        <p class="eyebrow bn">Custom Payment Link</p>
+        <h2 class="section-title bn">ওয়েবসাইট ছাড়াই যেকোনো প্রোডাক্টের জন্য পেমেন্ট নিন</h2>
+        <p class="bn body-text">প্রোডাক্ট বা সার্ভিসের জন্য একটা কাস্টম পেমেন্ট লিংক বানাতে পারবেন — প্রোডাক্টের নাম, ছবি, দাম এবং পেমেন্টের পর কোন লিংকে রিডাইরেক্ট হবে, সব নিজের মতো সেট করা যায়।</p>
+        <ul class="check-list bn">
+          <li>ইভেন্ট বা অর্গানাইজেশন রেজিস্ট্রেশনের জন্য উপযোগী</li>
+          <li>ডিজিটাল প্রোডাক্ট বা কোর্স বিক্রির জন্য</li>
+          <li>Google Sites, Blogger বা যেকোনো স্ট্যাটিক সাইট থেকে সহজে পেমেন্ট নেওয়া যায়</li>
+          <li>পেমেন্ট সফল হলে কাস্টমার অটো রিডাইরেক্ট হয় — ডাউনলোড লিংক, কনফার্মেশন পেজ বা অ্যাক্সেস পোর্টালে</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAYMENT METHODS -->
+  <section id="methods" class="methods">
+    <div class="wrap">
+      <p class="eyebrow bn">পেমেন্ট মেথড</p>
+      <h2 class="section-title bn">এক ওয়ার্কফ্লোতে bKash থেকে Upay</h2>
+      <p class="bn body-text" style="max-width:60ch;">Personal, agent বা merchant নাম্বারে টাকা নিন — ভেরিফিকেশন থাকে একই জায়গায়। এটা SSLCommerz-স্টাইল settlement না; আপনার নিজের ওয়ালেটে আসা পেমেন্ট অটো মিলিয়ে অর্ডার এগিয়ে যায়।</p>
+      <div class="method-grid">
+        <div class="method-card">
+          <p class="method-name">bKash</p>
+          <p class="bn">গাইডেড চেকআউট ফ্লো দিয়ে bKash পেমেন্ট নিন, অর্ডার আপডেট হওয়ার আগে ট্রানজেকশন ভেরিফাই হয়।</p>
+        </div>
+        <div class="method-card">
+          <p class="method-name">Nagad</p>
+          <p class="bn">কাস্টমারের পরিচিত Nagad অপশন দিন, ব্যাকএন্ডে কনফার্মেশন ফ্লো স্ট্রাকচার্ড রাখুন।</p>
+        </div>
+        <div class="method-card">
+          <p class="method-name">Rocket</p>
+          <p class="bn">একটা মাত্র ওয়ালেটের উপর নির্ভর না করে আরও স্থানীয় পেমেন্ট অপশন দিন।</p>
+        </div>
+        <div class="method-card">
+          <p class="method-name">Upay</p>
+          <p class="bn">Personal, agent ও merchant — তিন ধরনের নাম্বারেই Upay পেমেন্ট ভেরিফাই করা যায়।</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section id="features" class="features">
+    <div class="wrap">
+      <div class="features-head">
+        <p class="eyebrow bn">ফিচার</p>
+        <h2 class="section-title bn">ফ্রড আটকাতে যা যা লাগে, সবই আছে</h2>
+      </div>
+      <div class="feature-list">
+        <div class="feature-row">
+          <h3 class="bn">Duplicate TrxID ব্লক</h3>
+          <p class="bn">একই Transaction ID দিয়ে দ্বিতীয়বার ভেরিফাই করার চেষ্টা স্বয়ংক্রিয়ভাবে প্রত্যাখ্যান হয়।</p>
+        </div>
+        <div class="feature-row">
+          <h3 class="bn">Time-bound Session</h3>
+          <p class="bn">নির্ধারিত সময় পার হলে সেশন নিজে থেকেই expire হয়ে যায় — পুরনো TrxID রিইউজ করা যায় না।</p>
+        </div>
+        <div class="feature-row">
+          <h3 class="bn">Amount Matching</h3>
+          <p class="bn">সামান্য কম-বেশি amount পাঠালেও সিস্টেম মিসম্যাচ ধরে ফেলে, screenshot বিশ্বাস করতে হয় না।</p>
+        </div>
+        <div class="feature-row">
+          <h3 class="bn">Webhook দিয়ে অটো আপডেট</h3>
+          <p class="bn">ভেরিফাই হওয়া মাত্র আপনার সার্ভারে HTTP webhook যায় — অর্ডার, ইনভয়েস বা ব্যালেন্স অটো আপডেট।</p>
+        </div>
+        <div class="feature-row">
+          <h3 class="bn">Custom Payment Link</h3>
+          <p class="bn">ওয়েবসাইট ছাড়াই ডিজিটাল প্রোডাক্ট, কোর্স বা ইভেন্টের জন্য পেমেন্ট লিংক বানান।</p>
+        </div>
+        <div class="feature-row">
+          <h3 class="bn">টিম ড্যাশবোর্ড</h3>
+          <p class="bn">একাধিক টিম মেম্বারকে আলাদা অ্যাক্সেস দিন, পাসওয়ার্ড শেয়ার না করেই।</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEAM & DEVICE MANAGEMENT -->
+  <section class="team">
+    <div class="wrap team-grid">
+      <div>
+        <p class="eyebrow bn">টিম ও ডিভাইস ম্যানেজমেন্ট</p>
+        <h2 class="section-title bn">একটা ড্যাশবোর্ড থেকেই পুরো টিমের ট্রানজেকশন মনিটর করুন</h2>
+        <p class="bn body-text">ব্যবসা বাড়লে সাধারণত একাধিক মানুষ ও একাধিক ফোন পেমেন্ট অপারেশনে ব্যবহার হয়। OLPAY টিম ম্যানেজমেন্ট দিয়ে আলাদা অ্যাক্সেস দেওয়া, একাধিক ডিভাইস সেটআপ করা এবং ড্যাশবোর্ড থেকেই ট্রানজেকশন রিভিউ করা যায়।</p>
+      </div>
+      <ul class="check-list bn">
+        <li>পাসওয়ার্ড শেয়ার না করেই টিম মেম্বারদের আলাদা অ্যাক্সেস</li>
+        <li>একাধিক ডিভাইস থেকে পেমেন্ট তথ্য মনিটরিং</li>
+        <li>Owner, Support ও Accounting-এর জন্য কেন্দ্রীয় ড্যাশবোর্ড</li>
+        <li>Ecommerce, SMM panel, এজেন্সি ও সাবস্ক্রিপশন বিজনেসের জন্য উপযোগী</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- INTEGRATIONS -->
+  <section class="integrations">
+    <div class="wrap">
+      <p class="eyebrow bn">ইন্টিগ্রেশন</p>
+      <h2 class="section-title bn">প্লাগইন, মডিউল ও API দিয়ে দ্রুত সেটআপ</h2>
+      <p class="bn body-text" style="max-width:60ch;">রেডিমেড টুল দিয়ে প্রচলিত প্ল্যাটফর্মে বসিয়ে নিন, অথবা সরাসরি API দিয়ে কাস্টম ইন্টিগ্রেশন করুন।</p>
+      <div class="integration-chips bn">
+        <span>WordPress / WooCommerce</span>
+        <span>Laravel SDK</span>
+        <span>PHP Library</span>
+        <span>WHMCS Module</span>
+        <span>Perfex CRM Plugin</span>
+        <span>SMM Panel Module</span>
+        <span>REST API</span>
+        <span>Webhook</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ANDROID APP SHOWCASE -->
+  <section id="app" class="app-section">
+    <div class="wrap app-grid">
+      <div class="app-info">
+        <div class="app-badge-row">
+          <span class="app-badge-pill">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.523 15.3414c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.5511 0 .9993.4482.9993.9993s-.4482.9997-.9993.9997m-11.046 0c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.5511 0 .9993.4482.9993.9993s-.4482.9997-.9993.9997m11.4045-6.02l1.996-3.4572c.156-.2702.0634-.6149-.2068-.771-.2702-.156-.6149-.0633-.771.2069l-2.0232 3.5042c-1.5037-.6866-3.1874-1.0717-4.966-1.0717-1.7786 0-3.4623.3851-4.966 1.0717L5.0213 5.3043c-.1561-.2702-.5008-.3629-.771-.2069-.2702.1561-.3628.5008-.2068.771l1.996 3.4572C2.6517 11.2335.3989 14.8694 0 19.1415h24c-.3989-4.2721-2.6517-7.908-5.9185-9.8201"/></svg>
+            অফিসিয়াল অ্যান্ড্রয়েড অ্যাপ
+          </span>
+          <span class="app-badge-version">v1.5 Ready</span>
+        </div>
+
+        <h2 class="app-title bn" data-home-setting="homepage_app_title">OLPAY SMS Verifier — মোবাইল থেকেই স্বয়ংক্রিয় পেমেন্ট ভেরিফিকেশন</h2>
+        <p class="app-desc bn">আপনার ফোনে আসা bKash, Nagad, Rocket, Upay ও Pocket-এর পেমেন্ট SMS নিজে নিজেই পড়ে সার্ভারে ম্যাচ করায়। ম্যানুয়াল চেকিং ছাড়া মাত্র ২ সেকেন্ডে কাস্টমার অর্ডার কনফার্ম হয়।</p>
+
+        <!-- Supported MFS badges -->
+        <div class="app-mfs-tags">
+          <span class="app-mfs-label bn">সাপোর্টেড ওয়ালেট:</span>
+          <span class="mfs-tag mfs-bkash">bKash</span>
+          <span class="mfs-tag mfs-nagad">Nagad</span>
+          <span class="mfs-tag mfs-rocket">Rocket</span>
+          <span class="mfs-tag mfs-upay">Upay</span>
+          <span class="mfs-tag mfs-pocket">Pocket</span>
+        </div>
+
+        <!-- 4 Key Highlights -->
+        <div class="app-features-list">
+          <div class="app-feat-item">
+            <span class="app-feat-icon">✓</span>
+            <div>
+              <strong>🔒 ১০০% কঠোর প্রাইভেসি</strong>
+              <p style="margin:2px 0 0;font-size:12px;color:#64748B;">ব্যক্তিগত SMS বা ব্যাংক OTP স্পর্শ করে না, শুধু পেমেন্ট SMS পড়ে।</p>
+            </div>
+          </div>
+          <div class="app-feat-item">
+            <span class="app-feat-icon">⚡</span>
+            <div>
+              <strong>তাত্ক্ষণিক Webhook</strong>
+              <p style="margin:2px 0 0;font-size:12px;color:#64748B;">SMS আসা মাত্র TrxID ও Amount ম্যাচ করে WooCommerce বা সিস্টেমে আপডেট।</p>
+            </div>
+          </div>
+          <div class="app-feat-item">
+            <span class="app-feat-icon">🔋</span>
+            <div>
+              <strong>ব্যাকগ্রাউন্ডে অটো-রান</strong>
+              <p style="margin:2px 0 0;font-size:12px;color:#64748B;">স্ক্রিন অফ থাকলেও ব্যাকগ্রাউন্ডে নিরবচ্ছিন্নভাবে ট্রানজেকশন ট্র্যাক করে।</p>
+            </div>
+          </div>
+          <div class="app-feat-item">
+            <span class="app-feat-icon">⚙️</span>
+            <div>
+              <strong>১ মিনিটে সহজ সেটআপ</strong>
+              <p style="margin:2px 0 0;font-size:12px;color:#64748B;">শুধুমাত্র আপনার ড্যাশবোর্ড থেকে Server URL এবং API Key পেস্ট করলেই কানেক্টেড।</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="app-actions">
+          <a href="/OLPAY.apk" download="OLPAY.apk" class="btn-app-download">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+            ডাউনলোড APK (v1.5)
+          </a>
+          <a href="/dashboard/#plugins" class="btn btn-outline bn">ড্যাশবোর্ডে সেটআপ নির্দেশিকা →</a>
+        </div>
+      </div>
+
+      <!-- App Mockup Card -->
+      <div class="app-visual">
+        <div class="app-phone-card">
+          <div class="app-phone-inner">
+            <div class="app-phone-header">
+              <img src="/olpay-app-icon.png" alt="OLPAY Logo">
+              <div class="app-phone-title">OLPAY SMS Verifier</div>
+              <div class="app-phone-subtitle">Instant Payment Sync Gateway</div>
+              <div class="app-phone-status-pill">
+                <span style="width:7px;height:7px;border-radius:50%;background:#4ADE80;display:inline-block;"></span>
+                Active — Listening for SMS
+              </div>
+            </div>
+
+            <div class="app-phone-body">
+              <div class="app-phone-box">
+                <div class="app-phone-box-label">Server Endpoint</div>
+                <div class="app-phone-box-val">https://yourdomain.com/api/v1/sms-sync</div>
+              </div>
+
+              <div class="app-phone-box">
+                <div class="app-phone-box-label">Merchant API Key</div>
+                <div class="app-phone-box-val">olp_live_••••••••••••••••38f9</div>
+              </div>
+
+              <div class="app-phone-log">
+                [SYSTEM] App Active & Monitoring...<br>
+                [SMS] bKash: Tk 1,250 received<br>
+                [MATCH] TrxID 9A72BF9 matched!<br>
+                [SUCCESS] Payment verified (HTTP 200)
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- COMPARISON -->
+  <section class="compare">
+    <div class="wrap">
+      <p class="eyebrow bn">পেমেন্ট গাইড</p>
+      <h2 class="section-title bn">Gateway ও Automation — আলাদা জিনিস</h2>
+      <p class="bn body-text" style="max-width:60ch;margin-bottom:26px;">Payment gateway কাস্টমারের পেমেন্ট প্রসেস করে; payment automation পেমেন্ট ভেরিফিকেশন ও অর্ডার ওয়ার্কফ্লো অটোমেট করতে সাহায্য করে — দুটো একই জিনিস নয়।</p>
+      <table class="compare-table bn">
+        <thead>
+          <tr><th></th><th>প্রচলিত Payment Gateway</th><th>OLPAY</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Merchant account</td><td>বাধ্যতামূলক</td><td>লাগে না</td></tr>
+          <tr><td>Settlement</td><td>Gateway-এর মাধ্যমে</td><td>সরাসরি আপনার নাম্বারে</td></tr>
+          <tr><td>ফি মডেল</td><td>প্রতি লেনদেনে %</td><td>ফ্ল্যাট সাবস্ক্রিপশন</td></tr>
+          <tr><td>সেটআপ সময়</td><td>দিন–সপ্তাহ</td><td>মিনিট</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section id="pricing" class="pricing">
+    <div class="wrap">
+      <p class="eyebrow bn">প্রাইসিং</p>
+      <h2 class="section-title bn">সহজ, স্বচ্ছ প্রাইসিং</h2>
+      <div class="pricing-grid" id="homepagePricingGrid">
+        <!-- Default fallback plans (replaced dynamically by JS) -->
+        <div class="price-card">
+          <h3>Starter</h3>
+          <p class="price">৳৯৯৯<span class="bn">/মাস</span></p>
+          <ul class="bn">
+            <li>১টি wallet নাম্বার</li>
+            <li>আনলিমিটেড ভেরিফিকেশন</li>
+            <li>Webhook + API অ্যাক্সেস</li>
+            <li>ইমেইল সাপোর্ট</li>
+          </ul>
+          <a href="/auth.html#register" class="btn btn-outline">শুরু করুন</a>
+        </div>
+        <div class="price-card featured">
+          <span class="price-badge bn">জনপ্রিয়</span>
+          <h3>Growth</h3>
+          <p class="price">৳২,৪৯৯<span class="bn">/মাস</span></p>
+          <ul class="bn">
+            <li>৫টি wallet নাম্বার</li>
+            <li>Personal + Agent + Merchant</li>
+            <li>WooCommerce/Laravel/SMM প্লাগইন</li>
+            <li>টিম ম্যানেজমেন্ট</li>
+            <li>লাইভ চ্যাট সাপোর্ট</li>
+          </ul>
+          <a href="/auth.html#register" class="btn btn-primary">শুরু করুন</a>
+        </div>
+        <div class="price-card">
+          <h3>Business</h3>
+          <p class="price">কাস্টম</p>
+          <ul class="bn">
+            <li>আনলিমিটেড নাম্বার</li>
+            <li>ডেডিকেটেড অনবোর্ডিং</li>
+            <li>প্রায়োরিটি সাপোর্ট</li>
+            <li>কাস্টম ইন্টিগ্রেশন</li>
+          </ul>
+          <a href="/contact.html" class="btn btn-outline">যোগাযোগ করুন</a>
+        </div>
+      </div>
+      <p class="pricing-note bn">প্রতি লেনদেনে কোনো শতাংশ কাটা হয় না। সেটআপ সহায়তা ফ্রি।</p>
+    </div>
+  </section>
+
+  <!-- HOMEPAGE POPUP (admin-controlled) -->
+  <div id="homePopupOverlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.55);z-index:9999;align-items:center;justify-content:center;">
+    <div style="background:#fff;border-radius:16px;padding:36px;max-width:480px;width:90%;position:relative;box-shadow:0 20px 60px rgba(0,0,0,0.3);">
+      <button onclick="document.getElementById('homePopupOverlay').style.display='none'" style="position:absolute;top:12px;right:16px;background:none;border:none;font-size:22px;cursor:pointer;color:#888;">✕</button>
+      <div id="homePopupIcon" style="font-size:36px;margin-bottom:12px;text-align:center;">📢</div>
+      <h3 id="homePopupTitle" style="font-size:1.3rem;font-weight:700;margin-bottom:10px;text-align:center;color:#1a202c;"></h3>
+      <p id="homePopupMsg" style="color:#4a5568;text-align:center;line-height:1.6;"></p>
+      <button onclick="document.getElementById('homePopupOverlay').style.display='none'" style="display:block;margin:20px auto 0;background:#FB6802;color:#FEFEFE;border:none;padding:10px 32px;border-radius:8px;font-weight:700;cursor:pointer;font-size:1rem;">বুঝেছি</button>
+    </div>
+  </div>
+
+
+  <!-- FAQ -->
+  <section id="faq" class="faq">
+    <div class="wrap">
+      <p class="eyebrow bn">প্রশ্নোত্তর</p>
+      <h2 class="section-title bn">প্রায় জিজ্ঞাসিত প্রশ্ন</h2>
+      <div class="faq-list bn">
+        <details>
+          <summary>Personal, agent, merchant — কোন নাম্বার সাপোর্ট করে?</summary>
+          <p>তিনটাই সাপোর্ট করে। কাস্টমার আপনার bKash, Nagad, Rocket বা Upay-এর personal, agent অথবা merchant নাম্বারে টাকা পাঠাতে পারে — OLPAY amount ও session মিলিয়ে ভেরিফাই করে।</p>
+        </details>
+        <details>
+          <summary>Merchant account ছাড়া কি পেমেন্ট নেওয়া যায়?</summary>
+          <p>হ্যাঁ। অফিসিয়াল merchant account না থাকলেও personal বা agent নাম্বারে অটোমেশন চালানো যায়। পরে merchant নাম্বার যোগ করলে সেটাও একই ড্যাশবোর্ডে রাখা যাবে।</p>
+        </details>
+        <details>
+          <summary>OLPAY কি SSLCommerz বা aamarPay-এর মতো payment gateway?</summary>
+          <p>না। সেগুলো মূলত পেমেন্ট গেটওয়ে — কাস্টমারের পেমেন্ট প্রসেস করে এবং merchant settlement আর্কিটেকচার লাগে। OLPAY আপনার নিজের নাম্বারে আসা পেমেন্ট ভেরিফাই করে ওয়ার্কফ্লো এগিয়ে দেয়।</p>
+        </details>
+        <details>
+          <summary>কোন প্ল্যাটফর্মে ইন্টিগ্রেট করা যায়?</summary>
+          <p>REST API, WordPress/WooCommerce, Laravel, PHP, WHMCS, Perfex CRM, SMM panel মডিউল এবং webhook দিয়ে যেকোনো কাস্টম সিস্টেমে।</p>
+        </details>
+        <details>
+          <summary>টিম কি একসাথে ড্যাশবোর্ড ব্যবহার করতে পারে?</summary>
+          <p>হ্যাঁ, একাধিক ইউজার অ্যাক্সেস এবং একাধিক ডিভাইস থেকে ট্রানজেকশন মনিটর করা যায় — পাসওয়ার্ড শেয়ার করার দরকার হয় না।</p>
+        </details>
+        <details>
+          <summary>প্রাইসিং কোথায় দেখব?</summary>
+          <p>এই পেজের প্রাইসিং সেকশনে মাসিক প্ল্যান দেখা যাবে। সেটআপ সাহায্য ফ্রি, এবং প্রতি লেনদেনে আলাদা করে কোনো শতাংশ কাটা হয় না।</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta">
+    <div class="wrap cta-row">
+      <div>
+        <h2 class="bn">আজই OLPAY দিয়ে ম্যানুয়াল চেকিং বন্ধ করুন</h2>
+        <p class="bn">৫ মিনিটে অ্যাকাউন্ট সেটআপ করে প্রথম পেমেন্ট লিংক তৈরি করুন।</p>
+      </div>
+      <a href="/auth.html#register" class="btn btn-primary btn-lg">ফ্রি শুরু করুন</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-row">
+    <div>
+      <a href="/" class="brand"><img src="/olpay-logo.png" alt="OLPAY" class="brand-logo"></a>
+      <p class="bn">Personal, agent ও merchant নাম্বার পেমেন্ট অটোমেশন — বাংলাদেশের জন্য।</p>
+    </div>
+    <div class="footer-cols bn">
+      <div>
+        <h4>প্রোডাক্ট</h4>
+        <a href="#how">কীভাবে কাজ করে</a>
+        <a href="#methods">পেমেন্ট মেথড</a>
+        <a href="#pricing">প্রাইসিং</a>
+        <a href="#faq">FAQ</a>
+      </div>
+      <div>
+        <h4>ডেভেলপার</h4>
+        <a href="/docs.html">API ডকুমেন্টেশন</a>
+        <a href="/pay/?demo=1">Sandbox ডেমো</a>
+      </div>
+      <div>
+        <h4>অ্যাকাউন্ট</h4>
+        <a href="/auth.html#login">লগইন</a>
+        <a href="/auth.html#register">সাইন আপ</a>
+        <a href="/contact.html">যোগাযোগ</a>
+      </div>
+      <div>
+        <h4>যোগাযোগ</h4>
+        <a id="homepageFooterEmail" href="mailto:hello@olpay.example" data-home-setting="homepage_footer_email">hello@olpay.example</a>
+        <a href="/contact.html">কন্টাক্ট ফর্ম</a>
+        <a href="/terms.html">Terms of Service</a>
+        <a href="/privacy.html">Privacy Policy</a>
+      </div>
+    </div>
+  </div>
+  <div class="wrap footer-bottom bn" data-home-setting="homepage_footer_copyright">© ২০২৬ OLPAY। সর্বস্বত্ব সংরক্ষিত।</div>
+</footer>
+
+<script src="/js/landing.js"></script>
+<script>
+// Lightweight hero parallax; disabled for touch and reduced-motion users.
+(function() {
+  const visual = document.querySelector('.hero-visual');
+  if (!visual || window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+      window.matchMedia('(hover: none)').matches) return;
+  let frame = 0;
+  visual.addEventListener('pointermove', (event) => {
+    const rect = visual.getBoundingClientRect();
+    const x = ((event.clientX - rect.left) / rect.width - .5) * 2;
+    const y = ((event.clientY - rect.top) / rect.height - .5) * 2;
+    cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(() => {
+      visual.style.setProperty('--hero-tilt-x', `${y * -3}deg`);
+      visual.style.setProperty('--hero-tilt-y', `${x * 4}deg`);
+    });
+  });
+  visual.addEventListener('pointerleave', () => {
+    visual.style.setProperty('--hero-tilt-x', '0deg');
+    visual.style.setProperty('--hero-tilt-y', '0deg');
+  });
+})();
+
+// ─── Dynamic Homepage Data Loader ───────────────────────────────────────────
+(async function() {
+  const text = (el, value) => { if (el && value !== undefined && value !== null) el.textContent = String(value); };
+  const setLink = (el, label, href) => { if (!el) return; text(el, label); if (href) el.href = href; };
+  const sectionMap = {
+    hero: '.hero', stats: '.statsbar', marquee: '.marquee-wrap', accountTypes: '.account-types',
+    howItWorks: '.how', guide: '.guide', useCases: '.usecases', paymentLinks: '.paylink',
+    paymentMethods: '.methods', features: '.features', team: '.team', integrations: '.integrations',
+    app: '.app-section', comparison: '.compare', pricing: '.pricing', faq: '.faq', cta: '.cta', footer: '.site-footer'
+  };
+  try {
+    const res = await fetch('/api/admin/public-settings');
+    if (!res.ok) return;
+    const data = await res.json();
+    const home = data.homepage || {};
+
+    Object.entries(sectionMap).forEach(([key, selector]) => {
+      const node = document.querySelector(selector);
+      if (node && home.sections && home.sections[key] === false) node.hidden = true;
+    });
+
+    const h = home.hero || {};
+    const content = home.content || {};
+    Object.entries(content).forEach(([key, value]) => {
+      const section = document.querySelector(sectionMap[key]);
+      if (!section || !value) return;
+      text(section.querySelector('.eyebrow'), value.eyebrow);
+      text(section.querySelector('.section-title'), value.heading);
+      if (value.body) text(section.querySelector('.body-text'), value.body);
+      if (key === 'cta') {
+        text(section.querySelector('h2'), value.heading);
+        text(section.querySelector('p'), value.body);
+        setLink(section.querySelector('a.btn'), value.label, value.link);
+      }
+    });
+    text(document.querySelector('[data-home-setting="homepage_hero_eyebrow"]'), h.eyebrow);
+    text(document.querySelector('[data-home-setting="homepage_hero_title"]'), h.title);
+    text(document.querySelector('[data-home-setting="homepage_hero_description"]'), h.description);
+    text(document.querySelector('[data-home-setting="homepage_hero_note"]'), h.note);
+    setLink(document.querySelector('.hero-actions .btn-primary'), h.primaryLabel, h.primaryLink);
+    setLink(document.querySelector('.hero-actions .btn-outline'), h.secondaryLabel, h.secondaryLink);
+    text(document.querySelector('[data-home-setting="homepage_app_title"]'), home.app && home.app.title);
+    text(document.querySelector('#homepageFooterEmail'), home.footer && home.footer.email);
+    if (home.footer && home.footer.email) document.querySelector('#homepageFooterEmail').href = 'mailto:' + home.footer.email;
+    text(document.querySelector('[data-home-setting="homepage_footer_copyright"]'), home.footer && home.footer.copyright);
+    if (home.footer && Array.isArray(home.footer.links)) {
+      document.querySelectorAll('.footer-cols a').forEach((link, i) => {
+        const item = home.footer.links[i]; if (!item) return;
+        setLink(link, item.label, item.href);
+      });
+    }
+
+    if (Array.isArray(home.stats)) {
+      document.querySelectorAll('.statsbar .stat-item').forEach((item, i) => {
+        const stat = home.stats[i]; if (!stat) return;
+        text(item.querySelector('.stat-num'), stat.value); text(item.querySelector('.stat-label'), stat.label);
+      });
+    }
+    const methodCards = document.querySelectorAll('.method-card');
+    (home.paymentMethods || []).forEach((method, i) => {
+      if (!methodCards[i]) return;
+      text(methodCards[i].querySelector('.method-name'), method.name);
+      text(methodCards[i].querySelector('.bn'), method.text);
+    });
+    const chips = document.querySelector('.integration-chips');
+    if (chips && Array.isArray(home.integrations)) {
+      chips.replaceChildren(...home.integrations.slice(0, 30).map((item) => { const span = document.createElement('span'); span.textContent = item; return span; }));
+    }
+    const faqList = document.querySelector('.faq-list');
+    if (faqList && Array.isArray(home.faq)) {
+      faqList.replaceChildren(...home.faq.slice(0, 50).map((item) => {
+        const details = document.createElement('details');
+        const summary = document.createElement('summary'); summary.textContent = item.question || '';
+        const answer = document.createElement('p'); answer.textContent = item.answer || '';
+        details.append(summary, answer); return details;
+      }));
+    }
+
+    // ── Live Stats ───────────────────────────────────────────────────────────
+    if (data.stats && (!home.stats || home.stats.some(s => s.liveKey))) {
+      const trxEl = document.getElementById('stat-total-trx');
+      const revEl = document.getElementById('stat-total-revenue');
+      const merEl = document.getElementById('stat-total-merchants');
+      if (trxEl && data.stats.total_transactions > 0)
+        trxEl.textContent = Number(data.stats.total_transactions).toLocaleString('bn-BD') + '+';
+      if (revEl && data.stats.total_revenue > 0)
+        revEl.textContent = '৳' + formatRevenue(data.stats.total_revenue);
+      if (merEl && data.stats.total_merchants > 0)
+        merEl.textContent = Number(data.stats.total_merchants).toLocaleString('bn-BD') + '+';
+    }
+
+    // ── Dynamic Pricing ──────────────────────────────────────────────────────
+    if (data.plans && data.plans.length > 0) {
+      const grid = document.getElementById('homepagePricingGrid');
+      if (grid) {
+        grid.replaceChildren(...data.plans.slice(0, 20).map((p, i) => {
+          const isPopular = i === 1;
+          const card = document.createElement('div'); card.className = 'price-card' + (isPopular ? ' featured' : '');
+          if (isPopular) { const badge = document.createElement('span'); badge.className = 'price-badge bn'; badge.textContent = 'জনপ্রিয়'; card.appendChild(badge); }
+          const name = document.createElement('h3'); name.textContent = p.name || ''; card.appendChild(name);
+          const price = document.createElement('p'); price.className = 'price';
+          if (p.discount_price) { const old = document.createElement('span'); old.style.cssText = 'text-decoration:line-through;font-size:0.8em;opacity:0.6'; old.textContent = '৳' + p.price; price.appendChild(old); price.append(' '); }
+          price.append('৳' + (p.discount_price || p.price)); const period = document.createElement('span'); period.className = 'bn'; period.textContent = '/মাস'; price.appendChild(period); card.appendChild(price);
+          const list = document.createElement('ul'); list.className = 'bn'; let features = []; try { features = p.features ? JSON.parse(p.features) : []; } catch (_) {}
+          (features.length ? features : [(p.monthly_trx_limit === -1 ? 'আনলিমিটেড' : p.monthly_trx_limit) + ' Transactions/মাস', p.wallet_limit + ' টি Wallet নাম্বার', 'Webhook + API অ্যাক্সেস']).slice(0, 20).forEach(f => { const li = document.createElement('li'); li.textContent = f; list.appendChild(li); }); card.appendChild(list);
+          const link = document.createElement('a'); link.href = '/auth.html#register'; link.className = 'btn ' + (isPopular ? 'btn-primary' : 'btn-outline'); link.textContent = 'শুরু করুন'; card.appendChild(link);
+          return card;
+        }));
+      }
+    }
+
+    // ── Popup / Announcement ─────────────────────────────────────────────────
+    if (data.popup && data.popup.is_active) {
+      const overlay = document.getElementById('homePopupOverlay');
+      const titleEl = document.getElementById('homePopupTitle');
+      const msgEl = document.getElementById('homePopupMsg');
+      if (overlay && titleEl && msgEl) {
+        titleEl.textContent = data.popup.title;
+        msgEl.textContent = data.popup.message;
+        const icons = { info: '📢', warning: '⚠️', success: '✅', danger: '🚨' };
+        document.getElementById('homePopupIcon').textContent = icons[data.popup.type] || '📢';
+        overlay.style.display = 'flex';
+      }
+    }
+
+  } catch(e) { /* fail silently — homepage still works without live data */ }
+
+  function formatRevenue(num) {
+    if (num >= 10000000) return (num / 10000000).toFixed(1) + 'কোটি+';
+    if (num >= 100000) return (num / 100000).toFixed(1) + 'লক্ষ+';
+    return Number(num).toLocaleString('bn-BD');
+  }
+})();
+</script>
+</body>
+</html>

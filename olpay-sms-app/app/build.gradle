@@ -1,0 +1,69 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.olpay.smsforwarder'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.olpay.smsforwarder"
+        minSdk 21
+        targetSdk 34
+        versionCode 5
+        versionName "1.5"
+
+        // App description for Play Store
+        resValue "string", "app_description", "OLPAY SMS Auto Verifier — securely auto-verifies bKash/Nagad/Rocket/Upay/Pocket payments"
+    }
+
+    lint {
+        checkReleaseBuilds false
+        abortOnError false
+    }
+
+    signingConfigs {
+        release {
+            // Fill in your keystore details when building for production
+            // storeFile file('olpay-release.keystore')
+            // storePassword 'your-store-password'
+            // keyAlias 'olpay'
+            // keyPassword 'your-key-password'
+        }
+    }
+
+    buildTypes {
+        debug {
+            applicationIdSuffix ".debug"
+            versionNameSuffix "-DEBUG"
+            debuggable true
+        }
+        release {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            // Use the local Android debug keystore for this test distribution.
+            // Replace with a private production keystore before publishing.
+            signingConfig signingConfigs.debug
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_11
+        targetCompatibility JavaVersion.VERSION_11
+    }
+
+    // APK naming: olpay-sms-v1.5.apk
+    applicationVariants.all { variant ->
+        variant.outputs.all { output ->
+            outputFileName = "olpay-sms-v${defaultConfig.versionName}-${variant.buildType.name}.apk"
+        }
+    }
+}
+
+dependencies {
+    implementation 'androidx.appcompat:appcompat:1.6.1'
+    implementation 'com.google.android.material:material:1.11.0'
+    implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
+    implementation 'androidx.core:core:1.12.0'
+}

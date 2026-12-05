@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="shortcut icon" href="/favicon.png" type="image/png">
+
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Merchant Auth - OLPAY</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  body { font-family: 'Inter', sans-serif; background: #f3f4f6; }
+</style>
+  <link rel="stylesheet" href="/css/responsive.css">
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/olpay.css">
+  <link rel="stylesheet" href="/css/experience.css">
+</head>
+<body class="flex items-center justify-center min-h-screen">
+
+  <div class="bg-white p-8 rounded-2xl shadow-lg w-full max-w-md">
+    <div class="text-center mb-8">
+      <img src="/olpay-logo.png" alt="OLPAY" class="h-10 mx-auto mb-4">
+      <h2 class="text-2xl font-bold text-gray-800" id="formTitle">Merchant Login</h2>
+      <p class="text-sm text-gray-500 mt-1" id="formSubtitle">Sign in to your dashboard</p>
+    </div>
+
+    <!-- LOGIN FORM -->
+    <form id="loginForm" class="space-y-5">
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-1">Email</label>
+        <input type="email" id="loginEmail" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500" required>
+      </div>
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-1">Password</label>
+        <input type="password" id="loginPassword" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500" required>
+      </div>
+      <div id="loginError" class="hidden bg-red-50 text-red-600 text-sm p-3 rounded-lg"></div>
+      <button type="submit" class="w-full bg-blue-600 text-white font-bold py-3 rounded-lg hover:bg-blue-700 transition">Login</button>
+      <p class="text-center text-sm"><a href="#" onclick="toggleMode('forgot'); return false;" class="text-blue-600 hover:underline">Forgot password?</a></p>
+      <p class="text-center text-sm text-gray-600">Don't have an account? <a href="#" onclick="toggleMode('register')" class="text-blue-600 hover:underline">Register</a></p>
+    </form>
+
+    <!-- REGISTER FORM -->
+    <form id="registerForm" class="space-y-5 hidden">
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-1">Business Name</label>
+        <input type="text" id="regBusinessName" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500" required>
+      </div>
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-1">Email</label>
+        <input type="email" id="regEmail" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500" required>
+      </div>
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-1">Password</label>
+        <input type="password" id="regPassword" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500" required minlength="6">
+      </div>
+      <div id="registerError" class="hidden bg-red-50 text-red-600 text-sm p-3 rounded-lg"></div>
+      <button type="submit" class="w-full bg-green-600 text-white font-bold py-3 rounded-lg hover:bg-green-700 transition">Create Account</button>
+      <p class="text-center text-sm text-gray-600">Already have an account? <a href="#" onclick="toggleMode('login')" class="text-blue-600 hover:underline">Login</a></p>
+    </form>
+
+    <!-- FORGOT PASSWORD FORM -->
+    <form id="forgotForm" class="space-y-5 hidden">
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-1">Account email</label>
+        <input type="email" id="forgotEmail" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500" required>
+      </div>
+      <div id="forgotMessage" class="hidden text-sm p-3 rounded-lg"></div>
+      <button type="submit" class="w-full bg-blue-600 text-white font-bold py-3 rounded-lg hover:bg-blue-700 transition">Send reset link</button>
+      <p class="text-center text-sm text-gray-600"><a href="#" onclick="toggleMode('login'); return false;" class="text-blue-600 hover:underline">Back to login</a></p>
+    </form>
+  </div>
+
+<script>
+  function toggleMode(mode) {
+    if(mode === 'register') {
+      document.getElementById('loginForm').classList.add('hidden');
+      document.getElementById('registerForm').classList.remove('hidden');
+      document.getElementById('forgotForm').classList.add('hidden');
+      document.getElementById('formTitle').textContent = 'Create Merchant Account';
+      document.getElementById('formSubtitle').textContent = 'Start accepting payments instantly';
+    } else if(mode === 'forgot') {
+      document.getElementById('loginForm').classList.add('hidden');
+      document.getElementById('registerForm').classList.add('hidden');
+      document.getElementById('forgotForm').classList.remove('hidden');
+      document.getElementById('formTitle').textContent = 'Reset Password';
+      document.getElementById('formSubtitle').textContent = 'We will email you a secure reset link';
+    } else {
+      document.getElementById('registerForm').classList.add('hidden');
+      document.getElementById('forgotForm').classList.add('hidden');
+      document.getElementById('loginForm').classList.remove('hidden');
+      document.getElementById('formTitle').textContent = 'Merchant Login';
+      document.getElementById('formSubtitle').textContent = 'Sign in to your dashboard';
+    }
+  }
+
+  // Auto-switch based on hash
+  if(window.location.hash === '#register') {
+    toggleMode('register');
+  }
+
+  document.getElementById('loginForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const email = document.getElementById('loginEmail').value;
+    const password = document.getElementById('loginPassword').value;
+    try {
+      const res = await fetch('/api/auth/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, password })
+      });
+      const data = await res.json();
+      if(!res.ok) throw new Error(data.message || 'Login failed');
+      
+      localStorage.setItem('olpay_token', data.token);
+      window.location.href = '/dashboard';
+    } catch(err) {
+      const errBox = document.getElementById('loginError');
+      errBox.textContent = err.message;
+      errBox.classList.remove('hidden');
+    }
+  });
+
+  document.getElementById('registerForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const business_name = document.getElementById('regBusinessName').value;
+    const email = document.getElementById('regEmail').value;
+    const password = document.getElementById('regPassword').value;
+    try {
+      const res = await fetch('/api/auth/register', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ business_name, email, password })
+      });
+      const data = await res.json();
+      if(!res.ok) throw new Error(data.message || 'Registration failed');
+      
+      localStorage.setItem('olpay_token', data.token);
+      window.location.href = '/dashboard';
+    } catch(err) {
+      const errBox = document.getElementById('registerError');
+      errBox.textContent = err.message;
+      errBox.classList.remove('hidden');
+    }
+  });
+
+  document.getElementById('forgotForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const form = e.target;
+    const button = form.querySelector('button');
+    const message = document.getElementById('forgotMessage');
+    button.disabled = true;
+    button.textContent = 'Sending...';
+    try {
+      const res = await fetch('/api/auth/forgot-password', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: document.getElementById('forgotEmail').value.trim() })
+      });
+      const data = await res.json();
+      message.textContent = data.message || (res.ok ? 'রিসেট লিংক পাঠানো হয়েছে।' : 'অনুরোধ ব্যর্থ হয়েছে।');
+      message.className = `text-sm p-3 rounded-lg ${res.ok ? 'bg-green-50 text-green-700' : 'bg-red-50 text-red-600'}`;
+      message.classList.remove('hidden');
+    } catch (_) {
+      message.textContent = 'সার্ভারের সাথে যোগাযোগ করা যায়নি।';
+      message.className = 'text-sm p-3 rounded-lg bg-red-50 text-red-600';
+      message.classList.remove('hidden');
+    } finally {
+      button.disabled = false;
+      button.textContent = 'Send reset link';
+    }
+  });
+</script>
+</body>
+</html>

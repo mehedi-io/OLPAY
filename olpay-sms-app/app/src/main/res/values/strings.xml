@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">OLPAY</string>
+    <string name="server_url_hint">https://yourdomain.com/api/v1/sms-sync</string>
+    <string name="api_key_hint">your-merchant-api-key</string>
+    <string name="save_button">Save Settings</string>
+    <string name="test_button">Test Connection</string>
+</resources>

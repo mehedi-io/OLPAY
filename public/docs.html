@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="shortcut icon" href="/favicon.png" type="image/png">
+
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>API ডকুমেন্টেশন — OLPAY</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/tokens.css">
+<link rel="stylesheet" href="/css/landing.css">
+<style>
+  .docs-wrap { max-width: 760px; margin: 0 auto; padding: 60px 24px 100px; }
+  .docs-wrap h1 { font-family: var(--font-bn); font-size: 30px; margin: 0 0 8px; }
+  .docs-wrap > p.lead { max-width: 60ch; margin: 0 0 40px; }
+  .docs-wrap h2 { font-family: var(--font-display); font-size: 19px; margin: 44px 0 6px; padding-top: 20px; border-top: 1px solid var(--line); }
+  .docs-wrap h2:first-of-type { border-top: none; padding-top: 0; }
+  .method { display: inline-block; font-family: var(--font-display); font-size: 12px; font-weight: 700; padding: 2px 9px; border-radius: 5px; margin-right: 8px; }
+  .method-post { background: var(--teal-soft); color: var(--teal); }
+  .method-get { background: var(--gold-soft); color: #8A5D14; }
+  .endpoint { font-family: "JetBrains Mono", monospace; font-size: 14px; color: var(--ink); }
+  .docs-wrap pre { background: var(--ink); color: #D6DCE8; font-family: "JetBrains Mono", monospace; font-size: 12.5px; padding: 16px 18px; border-radius: 10px; overflow-x: auto; line-height: 1.7; margin: 14px 0; }
+  .docs-wrap table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 13.5px; }
+  .docs-wrap th, .docs-wrap td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+  .docs-wrap th { color: #6B7280; font-size: 12px; font-family: var(--font-display); }
+  .docs-wrap p { font-size: 14.5px; line-height: 1.7; color: #3B4356; }
+</style>
+  <link rel="stylesheet" href="/css/responsive.css">
+  <link rel="stylesheet" href="/css/olpay.css">
+  <link rel="stylesheet" href="/css/experience.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-row">
+    <a href="/" class="brand"><img src="/olpay-logo.png" alt="OLPAY" class="brand-logo"></a>
+    <nav class="main-nav">
+      <a href="/#how" class="bn">কীভাবে কাজ করে</a>
+      <a href="/#pricing" class="bn">প্রাইসিং</a>
+      <a href="/pay/?demo=1" class="bn">ডেমো পেমেন্ট</a>
+    </nav>
+    <div class="header-cta">
+      <a href="/dashboard/#login" class="btn btn-ghost bn">লগইন</a>
+      <a href="/dashboard/#register" class="btn btn-primary bn">শুরু করুন</a>
+    </div>
+  </div>
+</header>
+
+<div class="docs-wrap">
+  <h1>Developer Documentation</h1>
+  <p class="lead bn">ইনভয়েস তৈরি, ট্রানজেকশন ভেরিফাই এবং webhook দিয়ে অর্ডার অটোমেট করার সম্পূর্ণ API রেফারেন্স। সব রিকোয়েস্ট <code>x-api-key</code> হেডার দিয়ে অথেনটিকেট করতে হয় — ড্যাশবোর্ডের Developer ট্যাবে key পাবেন।</p>
+
+  <h2>Authentication</h2>
+  <p class="bn">Merchant-side এন্ডপয়েন্টে (invoice তৈরি, transaction status) নিচের হেডার পাঠান:</p>
+  <pre>x-api-key: olpay_live_xxxxxxxxxxxxxxxxxxxxxxxx</pre>
+
+  <h2><span class="method method-post">POST</span><span class="endpoint">/api/v1/invoice</span></h2>
+  <p class="bn">একটি নতুন পেমেন্ট সেশন/ইনভয়েস তৈরি করে এবং কাস্টমারকে পাঠানোর জন্য একটি payment_url রিটার্ন করে।</p>
+  <table>
+    <tr><th>Field</th><th>Type</th><th class="bn">বিবরণ</th></tr>
+    <tr><td>product_name</td><td>string</td><td class="bn">প্রয়োজনীয়</td></tr>
+    <tr><td>amount</td><td>number</td><td class="bn">প্রয়োজনীয়, ৳ এককে</td></tr>
+    <tr><td>redirect_url</td><td>string</td><td class="bn">ঐচ্ছিক — ভেরিফাই হলে কাস্টমার এখানে যাবে</td></tr>
+    <tr><td>wallet_number_id</td><td>string</td><td class="bn">ঐচ্ছিক — না দিলে প্রথম সক্রিয় নাম্বার ব্যবহার হবে</td></tr>
+    <tr><td>ttl_minutes</td><td>number</td><td class="bn">ঐচ্ছিক, ডিফল্ট ১৫ (৫–৬০ এর মধ্যে)</td></tr>
+  </table>
+  <pre>curl -X POST https://your-olpay-domain/api/v1/invoice \
+  -H "Content-Type: application/json" \
+  -H "x-api-key: YOUR_API_KEY" \
+  -d '{"product_name":"Premium Plan","amount":999,"redirect_url":"https://yourapp.com/thanks"}'</pre>
+
+  <h2><span class="method method-get">GET</span><span class="endpoint">/api/v1/transaction/:id</span></h2>
+  <p class="bn">একটি সেশনের বর্তমান স্ট্যাটাস চেক করুন: <code>pending</code>, <code>verified</code>, <code>expired</code>, অথবা <code>failed</code>।</p>
+
+  <h2><span class="method method-post">POST</span><span class="endpoint">/api/v1/session/:id/verify</span></h2>
+  <p class="bn">কাস্টমার-facing এন্ডপয়েন্ট (API key লাগে না) — চেকআউট পেজ থেকে TrxID সাবমিট করতে ব্যবহৃত হয়। Amount mismatch, duplicate TrxID বা expired session হলে <code>422</code> রিটার্ন করে।</p>
+  <pre>{
+  "trx_id": "9H7K2LQA1X",
+  "amount": 999,
+  "sender_number": "01712345678"
+}</pre>
+
+  <h2>Webhook — <code>payment.verified</code></h2>
+  <p class="bn">ড্যাশবোর্ডে webhook URL সেট করা থাকলে, পেমেন্ট ভেরিফাই হওয়ার সাথে সাথে আপনার সার্ভারে POST রিকোয়েস্ট পাঠানো হয়:</p>
+  <pre>{
+  "event": "payment.verified",
+  "session_id": "abc123",
+  "amount": 999,
+  "trx_id": "9H7K2LQA1X",
+  "sender_number": "01712345678",
+  "product_name": "Premium Plan",
+  "verified_at": "2026-09-25T10:15:00.000Z"
+}</pre>
+
+  <h2 class="bn">Fraud-prevention আচরণ</h2>
+  <p class="bn">নিচের যেকোনো একটি ঘটলে verify এন্ডপয়েন্ট <code>422</code> রিটার্ন করবে এবং সেশন ভেরিফাই হবে না:</p>
+  <table>
+    <tr><th>Code</th><th class="bn">কারণ</th></tr>
+    <tr><td>duplicate_trx</td><td class="bn">এই TrxID আগে অন্য কোনো verified সেশনে ব্যবহৃত হয়েছে</td></tr>
+    <tr><td>expired</td><td class="bn">সেশনের সময়সীমা পার হয়ে গেছে</td></tr>
+    <tr><td>amount_mismatch</td><td class="bn">সাবমিট করা amount সেশনের amount-এর সাথে মেলেনি</td></tr>
+    <tr><td>already_verified</td><td class="bn">এই সেশন আগেই ভেরিফাই হয়ে গেছে</td></tr>
+  </table>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap footer-bottom bn">© ২০২৬ OLPAY। এই প্রোডাক্ট একটি ডেমো/স্টার্টার কোডবেস।</div>
+</footer>
+</body>
+</html>

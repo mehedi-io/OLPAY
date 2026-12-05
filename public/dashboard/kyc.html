@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fb">
+  <title>KYC Verification — OLPAY</title>
+  <link rel="icon" href="/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+  <link rel="stylesheet" href="/css/olpay.css?v=1.8">
+  <link rel="stylesheet" href="/css/experience.css">
+  <link rel="stylesheet" href="/dashboard/kyc.css?v=2">
+</head>
+<body class="kyc-page">
+  <div class="kyc-app">
+    <aside id="mainSidebar" class="w-72 bg-white border-r border-gray-200 flex flex-col h-full shrink-0 pt-10 mt-0 z-40 fixed inset-y-0 left-0 transform -translate-x-full md:relative md:translate-x-0 transition-transform duration-300 ease-in-out" aria-label="Dashboard navigation">
+      <div class="px-5 mb-4">
+        <div class="border border-gray-200 rounded-[1rem] p-3 flex items-center gap-3 bg-white shadow-sm">
+          <div class="w-10 h-10 rounded-full bg-black flex items-center justify-center shrink-0 overflow-hidden">
+            <img src="https://ui-avatars.com/api/?name=Merchant&background=023d9a&color=fff&bold=true" id="avatarImg" class="w-full h-full object-cover" alt="">
+          </div>
+          <div class="flex-1 min-w-0">
+            <p class="text-[14px] font-bold text-gray-800 truncate" id="businessLabelSidebar">Merchant</p>
+          </div>
+          <div class="flex gap-1 shrink-0">
+            <a href="/dashboard/#settings" class="w-8 h-8 rounded-lg bg-blue-50 text-blue-500 flex items-center justify-center hover:bg-blue-100 transition" aria-label="Account settings">
+              <i class="ph ph-user text-lg"></i>
+            </a>
+            <button id="logoutBtn" type="button" class="w-8 h-8 rounded-lg bg-red-50 text-red-500 flex items-center justify-center hover:bg-red-100 transition" aria-label="Sign out">
+              <i class="ph ph-sign-out text-lg"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <nav class="flex-1 overflow-y-auto px-4 py-4 space-y-4 sidebar-nav pb-20 custom-scrollbar">
+        <div>
+          <div class="text-[11px] font-bold text-gray-400 uppercase tracking-widest px-3 mb-2">Core</div>
+          <a href="/dashboard/#overview" class="menu-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-gray-50 transition font-medium text-[14px]"><div class="menu-icon w-9 h-9 rounded-xl flex items-center justify-center transition-colors"><i class="ph ph-squares-four text-xl"></i></div> Overview</a>
+          <a href="/dashboard/#transactions" class="menu-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-gray-50 transition font-medium text-[14px]"><div class="menu-icon w-9 h-9 rounded-xl flex items-center justify-center transition-colors"><i class="ph ph-receipt text-xl"></i></div> My Payments</a>
+          <a href="/dashboard/#customers" class="menu-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-gray-50 transition font-medium text-[14px]"><div class="menu-icon w-9 h-9 rounded-xl flex items-center justify-center transition-colors"><i class="ph ph-users text-xl"></i></div> Customers</a>
+        </div>
+        <div>
+          <div class="text-[11px] font-bold text-gray-400 uppercase tracking-widest px-3 mb-2 mt-4">Payment Tools</div>
+          <a href="/dashboard/#wallets" class="menu-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-gray-50 transition font-medium text-[14px]"><div class="menu-icon w-9 h-9 rounded-xl flex items-center justify-center transition-colors"><i class="ph ph-wallet text-xl"></i></div> Gateways</a>
+          <a href="/dashboard/#paymentLinks" class="menu-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-gray-50 transition font-medium text-[14px]"><div class="menu-icon w-9 h-9 rounded-xl flex items-center justify-center transition-colors"><i class="ph ph-link text-xl"></i></div> Payment Links</a>
+          <a href="/dashboard/#devices" class="menu-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-gray-50 transition font-medium text-[14px]"><div class="menu-icon w-9 h-9 rounded-xl flex items-center justify-center transition-colors"><i class="ph ph-device-mobile text-xl"></i></div> Android Devices</a>
+          <a href="/dashboard/#plugins" class="menu-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-gray-50 transition font-medium text-[14px]"><div class="menu-icon w-9 h-9 rounded-xl flex items-center justify-center transition-colors"><i class="ph ph-puzzle-piece text-xl"></i></div> Apps &amp; Plugins</a>
+        </div>
+        <div>
+          <div class="text-[11px] font-bold text-gray-400 uppercase tracking-widest px-3 mb-2 mt-4">Store &amp; Products</div>
+          <a href="/dashboard/#pages" class="menu-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-gray-50 transition font-medium text-[14px]"><div class="menu-icon w-9 h-9 rounded-xl flex items-center justify-center transition-colors"><i class="ph ph-browser text-xl"></i></div> Landing Pages</a>
+          <a href="/dashboard/#orders" class="menu-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-gray-50 transition font-medium text-[14px]"><div class="menu-icon w-9 h-9 rounded-xl flex items-center justify-center transition-colors"><i class="ph ph-shopping-cart text-xl"></i></div> Orders</a>
+          <a href="/dashboard/#storedData" class="menu-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-gray-50 transition font-medium text-[14px]"><div class="menu-icon w-9 h-9 rounded-xl flex items-center justify-center transition-colors"><i class="ph ph-hard-drives text-xl"></i></div> Digital Products</a>
+        </div>
+        <div>
+          <div class="text-[11px] font-bold text-gray-400 uppercase tracking-widest px-3 mb-2 mt-4">Automation</div>
+          <a href="/dashboard/#rules" class="menu-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-gray-50 transition font-medium text-[14px]"><div class="menu-icon w-9 h-9 rounded-xl flex items-center justify-center transition-colors"><i class="ph ph-robot text-xl"></i></div> Automation Rules</a>
+          <a href="/dashboard/#deliveryLogs" class="menu-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-gray-50 transition font-medium text-[14px]"><div class="menu-icon w-9 h-9 rounded-xl flex items-center justify-center transition-colors"><i class="ph ph-list-dashes text-xl"></i></div> Webhook Logs</a>
+        </div>
+        <div>
+          <div class="text-[11px] font-bold text-gray-400 uppercase tracking-widest px-3 mb-2 mt-4">Billing</div>
+          <a href="/dashboard/#plan" class="menu-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-gray-50 transition font-medium text-[14px]"><div class="menu-icon w-9 h-9 rounded-xl flex items-center justify-center transition-colors"><i class="ph ph-crown text-xl"></i></div> Subscription Plan</a>
+          <a href="/dashboard/#credits" class="menu-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-gray-50 transition font-medium text-[14px]"><div class="menu-icon w-9 h-9 rounded-xl flex items-center justify-center transition-colors"><i class="ph ph-coin text-xl"></i></div> SMS Credits</a>
+          <a href="/dashboard/#addFunds" class="menu-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-gray-50 transition font-medium text-[14px]"><div class="menu-icon w-9 h-9 rounded-xl flex items-center justify-center transition-colors"><i class="ph ph-money text-xl"></i></div> Add Funds</a>
+        </div>
+        <div>
+          <div class="text-[11px] font-bold text-gray-400 uppercase tracking-widest px-3 mb-2 mt-4">Config</div>
+          <a href="/dashboard/kyc.html" class="menu-item active flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-gray-50 transition font-medium text-[14px]" aria-current="page"><div class="menu-icon w-9 h-9 rounded-xl flex items-center justify-center transition-colors"><i class="ph ph-identification-card text-xl"></i></div> KYC Verification</a>
+          <a href="/dashboard/#developer" class="menu-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-gray-50 transition font-medium text-[14px]"><div class="menu-icon w-9 h-9 rounded-xl flex items-center justify-center transition-colors"><i class="ph ph-code text-xl"></i></div> API &amp; Webhook</a>
+          <a href="/dashboard/#team" class="menu-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-gray-50 transition font-medium text-[14px]"><div class="menu-icon w-9 h-9 rounded-xl flex items-center justify-center transition-colors"><i class="ph ph-users-three text-xl"></i></div> Team Members</a>
+          <a href="/dashboard/#settings" class="menu-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-gray-50 transition font-medium text-[14px]"><div class="menu-icon w-9 h-9 rounded-xl flex items-center justify-center transition-colors"><i class="ph ph-gear text-xl"></i></div> Settings &amp; Brand</a>
+          <a href="/dashboard/#refer" class="menu-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-gray-50 transition font-medium text-[14px]"><div class="menu-icon w-9 h-9 rounded-xl flex items-center justify-center transition-colors"><i class="ph ph-gift text-xl"></i></div> Refer &amp; Earn</a>
+        </div>
+      </nav>
+    </aside>
+    <main class="kyc-shell">
+    <header class="kyc-topbar">
+      <button id="kycNavToggle" class="kyc-nav-toggle" type="button" aria-label="Open dashboard navigation" aria-controls="mainSidebar" aria-expanded="false">
+        <i class="ph ph-list"></i>
+      </button>
+      <a class="kyc-brand" href="/dashboard/">
+        <img src="/olpay-logo.png" alt="OLPAY">
+        <span>Merchant verification</span>
+      </a>
+      <a class="kyc-back" href="/dashboard/"><i class="ph ph-arrow-left"></i> Back to dashboard</a>
+    </header>
+
+    <section class="kyc-heading">
+      <div>
+        <p class="kyc-eyebrow"><i class="ph ph-shield-check"></i> ACCOUNT SECURITY</p>
+        <h1>Verify your business</h1>
+        <p class="kyc-intro">Submit a clear identity document so our team can verify your account. Your documents are only visible to authorized reviewers.</p>
+      </div>
+      <div class="kyc-heading-mark" aria-hidden="true"><i class="ph ph-identification-card"></i></div>
+    </section>
+
+    <section id="kycStatus" class="kyc-status" aria-live="polite">
+      <span class="kyc-status-icon"><i class="ph ph-spinner-gap"></i></span>
+      <div><strong>Checking verification status</strong><p>Please wait a moment.</p></div>
+    </section>
+
+    <section id="kycProgress" class="kyc-progress hidden" aria-label="KYC verification progress">
+      <ol>
+        <li data-step="submitted"><span class="kyc-progress-number">1</span><div><strong>Documents submitted by you</strong><p>Your identity documents have been received.</p></div></li>
+        <li data-step="review"><span class="kyc-progress-number">2</span><div><strong>Admin review</strong><p>Your KYC is under review by the Admin.</p></div></li>
+        <li data-step="result"><span class="kyc-progress-number">3</span><div><strong id="kycResultTitle">Verification result</strong><p id="kycResultDescription">Your KYC status will appear here.</p></div></li>
+      </ol>
+      <div id="kycRejectionReason" class="kyc-rejection-reason hidden" role="status"></div>
+    </section>
+
+    <div id="kycFormLayout" class="kyc-layout hidden">
+      <form id="kycForm" class="kyc-card" novalidate>
+        <div class="kyc-card-heading">
+          <div>
+            <h2>Identity document</h2>
+            <p>Choose one document type. Required fields are marked.</p>
+          </div>
+          <span class="kyc-step">STEP 1 OF 1</span>
+        </div>
+
+        <fieldset class="kyc-doc-types">
+          <legend class="kyc-label">Select your document <span>*</span></legend>
+          <div class="kyc-type-grid">
+            <label class="kyc-type-option selected" data-document-option="nid">
+              <input type="radio" name="documentType" value="NID Card" checked>
+              <span class="kyc-type-icon"><i class="ph ph-identification-card"></i></span>
+              <span><strong>National ID</strong><small>Front and back</small></span>
+              <i class="ph ph-check-circle kyc-type-check"></i>
+            </label>
+            <label class="kyc-type-option" data-document-option="passport">
+              <input type="radio" name="documentType" value="Passport">
+              <span class="kyc-type-icon"><i class="ph ph-passport"></i></span>
+              <span><strong>Passport</strong><small>Photo information page</small></span>
+              <i class="ph ph-check-circle kyc-type-check"></i>
+            </label>
+          </div>
+        </fieldset>
+
+        <div id="nidUploads" class="kyc-upload-grid">
+          <div class="kyc-upload-field">
+            <label class="kyc-label" for="nidFront">NID front <span>*</span></label>
+            <label class="kyc-dropzone" for="nidFront">
+              <input id="nidFront" type="file" accept="image/jpeg,image/png,image/webp">
+              <span class="kyc-preview hidden"><img alt="NID front preview"></span>
+              <span class="kyc-upload-prompt"><i class="ph ph-image"></i><strong>Upload front side</strong><small>JPG, PNG or WebP · up to 5 MB</small></span>
+            </label>
+            <button type="button" class="kyc-remove hidden" data-remove="nidFront">Remove image</button>
+          </div>
+          <div class="kyc-upload-field">
+            <label class="kyc-label" for="nidBack">NID back <span>*</span></label>
+            <label class="kyc-dropzone" for="nidBack">
+              <input id="nidBack" type="file" accept="image/jpeg,image/png,image/webp">
+              <span class="kyc-preview hidden"><img alt="NID back preview"></span>
+              <span class="kyc-upload-prompt"><i class="ph ph-image"></i><strong>Upload back side</strong><small>JPG, PNG or WebP · up to 5 MB</small></span>
+            </label>
+            <button type="button" class="kyc-remove hidden" data-remove="nidBack">Remove image</button>
+          </div>
+        </div>
+
+        <div id="passportUpload" class="kyc-upload-field hidden">
+          <label class="kyc-label" for="passportImage">Passport photo page <span>*</span></label>
+          <label class="kyc-dropzone kyc-dropzone-single" for="passportImage">
+            <input id="passportImage" type="file" accept="image/jpeg,image/png,image/webp">
+            <span class="kyc-preview hidden"><img alt="Passport preview"></span>
+            <span class="kyc-upload-prompt"><i class="ph ph-image"></i><strong>Upload passport information page</strong><small>JPG, PNG or WebP · up to 5 MB</small></span>
+          </label>
+          <button type="button" class="kyc-remove hidden" data-remove="passportImage">Remove image</button>
+        </div>
+
+        <details class="kyc-optional">
+          <summary>
+            <span class="kyc-optional-icon"><i class="ph ph-file-text"></i></span>
+            <span><strong>Trade licence</strong><small>Optional — add it if available</small></span>
+            <i class="ph ph-caret-down kyc-optional-caret"></i>
+          </summary>
+          <div class="kyc-optional-content">
+            <label class="kyc-dropzone kyc-dropzone-single" for="tradeLicense">
+              <input id="tradeLicense" type="file" accept="image/jpeg,image/png,image/webp">
+              <span class="kyc-preview hidden"><img alt="Trade licence preview"></span>
+              <span class="kyc-upload-prompt"><i class="ph ph-upload-simple"></i><strong>Add trade licence image</strong><small>Optional · JPG, PNG or WebP · up to 5 MB</small></span>
+            </label>
+            <button type="button" class="kyc-remove hidden" data-remove="tradeLicense">Remove image</button>
+          </div>
+        </details>
+
+        <div class="kyc-privacy-note">
+          <i class="ph ph-lock-key"></i>
+          <p>Make sure the full document is visible and the photo is clear. Uploading a trade licence is optional and is not required to submit your identity document.</p>
+        </div>
+        <p id="kycError" class="kyc-error hidden" role="alert"></p>
+        <button id="kycSubmit" class="kyc-submit" type="submit">
+          <span>Submit for verification</span><i class="ph ph-arrow-right"></i>
+        </button>
+      </form>
+
+      <aside class="kyc-guide">
+        <div class="kyc-guide-icon"><i class="ph ph-shield-check"></i></div>
+        <h2>What happens next?</h2>
+        <ol>
+          <li><span>1</span><div><strong>Secure submission</strong><p>Your document is sent securely to the verification team.</p></div></li>
+          <li><span>2</span><div><strong>Manual review</strong><p>Our team checks that the details are clear and match your account.</p></div></li>
+          <li><span>3</span><div><strong>Status update</strong><p>We update your verification status after review.</p></div></li>
+        </ol>
+        <p class="kyc-guide-footer"><i class="ph ph-clock"></i> You can check your status here anytime.</p>
+      </aside>
+    </div>
+
+    <footer class="kyc-footer">OLPAY secure merchant verification</footer>
+    </main>
+  </div>
+  <button id="kycNavBackdrop" class="kyc-nav-backdrop" type="button" aria-label="Close dashboard navigation"></button>
+  <div id="kycToast" class="kyc-toast hidden" role="status" aria-live="polite"></div>
+  <script src="/dashboard/kyc.js?v=2"></script>
+</body>
+</html>

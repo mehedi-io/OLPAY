@@ -1,0 +1,81 @@
+/* OLPAY design tokens
+   Palette:
+     --ink        #000000  black text and dark surfaces
+     --paper      #FEFEFE  primary light surface
+     --paper-dim  #F4F6FA  secondary light surface
+     --gold       #FB6802  primary orange action / brand accent
+     --gold-soft  #FFF0E6  orange tint for badges/backgrounds
+     --teal       #023D9A  primary blue trust/action color
+     --teal-soft  #E6EFFB  blue tint
+     --coral      #DF0000  secondary alert / destructive state
+     --line       #E2E6ED  hairline borders on light surfaces
+     --line-dark  #1D1D1D  hairline borders on dark surfaces
+   Type:
+     Display (headlines, large numerals): "Space Grotesk"
+     Body (English): "Inter"
+     Bangla: "Noto Sans Bengali" (used for all Bangla copy, any weight)
+*/
+
+:root {
+  --ink: #000000;
+  --ink-soft: #222222;
+  --paper: #FEFEFE;
+  --paper-dim: #F4F6FA;
+  --gold: #FB6802;
+  --gold-soft: #FFF0E6;
+  --teal: #023D9A;
+  --teal-soft: #E6EFFB;
+  --coral: #DF0000;
+  --coral-soft: #FDE6E6;
+  --line: #E2E6ED;
+  --line-dark: #1D1D1D;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --font-display: "Space Grotesk", "Noto Sans Bengali", sans-serif;
+  --font-body: "Inter", "Noto Sans Bengali", sans-serif;
+  --font-bn: "Noto Sans Bengali", "Inter", sans-serif;
+}
+
+/* 🌙 Dark Theme Overrides */
+[data-theme="dark"] {
+  --ink: #FEFEFE;
+  --ink-soft: #E6E6E6;
+  --paper: #000000;
+  --paper-dim: #171717;
+  --gold: #FB6802;
+  --gold-soft: #FB680230;
+  --teal: #4B83D8;
+  --teal-soft: #023D9A45;
+  --coral: #DF0000;
+  --coral-soft: #DF000030;
+  --line: #303030;
+  --line-dark: #E2E6ED;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  color: var(--ink);
+  background: var(--paper);
+  -webkit-font-smoothing: antialiased;
+}
+.bn { font-family: var(--font-bn); }
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+button { font-family: inherit; }
+
+::selection { background: var(--gold-soft); color: var(--ink); }
+
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+}
+
+/* Global logo image sizing */
+.brand-logo { height: 36px; width: auto; display: block; }

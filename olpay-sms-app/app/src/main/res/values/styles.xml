@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Primary app theme - using Material Design -->
+    <style name="AppTheme" parent="Theme.MaterialComponents.Light.NoActionBar">
+        <item name="colorPrimary">#1A237E</item>
+        <item name="colorPrimaryDark">#0D1751</item>
+        <item name="colorAccent">#3949AB</item>
+        <item name="android:windowBackground">#F0F4FF</item>
+        <item name="android:statusBarColor">#1A237E</item>
+    </style>
+</resources>

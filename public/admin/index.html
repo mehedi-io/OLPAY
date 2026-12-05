@@ -1,0 +1,1340 @@
+<!DOCTYPE html>
+<html lang="bn" class="light">
+<head>
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="shortcut icon" href="/favicon.png" type="image/png">
+
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin Panel — OLPAY</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    darkMode: 'class',
+    theme: {
+      extend: {
+        colors: {
+          brand: '#FB6802',
+          brandHover: '#DF0000',
+          darkBg: '#F3F4F6' /* light bg */,
+          darkCard: '#FFFFFF' /* light card */,
+          darkBorder: '#E5E7EB' /* light border */,
+          darkText: '#111827' /* dark text for light mode */,
+          darkMuted: '#6B7280' /* muted text for light mode */
+        }
+      }
+    }
+  }
+</script>
+<script src="https://unpkg.com/@phosphor-icons/web"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap');
+  body {
+    font-family: 'Inter', 'Noto Sans Bengali', sans-serif;
+    background-color: #F9FAFB;
+    color: #1F2937;
+  }
+  .heading-font { font-family: 'Space Grotesk', sans-serif; }
+  .bn-font { font-family: 'Noto Sans Bengali', sans-serif; }
+  
+  /* Glassmorphism & Cool Effects */
+  .glass-card {
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s;
+  }
+  .glass-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    border: 1px solid rgba(0, 0, 0, 0.1);
+  }
+  
+  /* Nav Item */
+  .nav-item {
+    transition: all 0.2s;
+  }
+  .nav-item:hover, .nav-item.active {
+    background: rgba(255,255,255,0.05);
+    transform: translateX(4px);
+    color: #FB6802;
+  }
+  
+  /* Table */
+  .modern-table th {
+    background: rgba(0,0,0,0.2);
+    text-transform: uppercase;
+    font-size: 11px;
+    letter-spacing: 0.05em;
+    color: #8A93A8;
+    padding: 12px 16px;
+    border-bottom: 1px solid #253350;
+  }
+  .modern-table td {
+    padding: 16px;
+    border-bottom: 1px solid rgba(37, 51, 80, 0.5);
+    transition: background 0.2s;
+  }
+  .modern-table tr:hover td {
+    background: rgba(255, 255, 255, 0.03);
+  }
+  
+  /* Badges */
+  .badge { padding: 4px 10px; border-radius: 99px; font-size: 12px; font-weight: 600; border: 1px solid transparent; }
+  .badge-active { background: rgba(16, 185, 129, 0.15); color: #10b981; border-color: rgba(16, 185, 129, 0.3); }
+  .badge-pending { background: rgba(245, 158, 11, 0.15); color: #f59e0b; border-color: rgba(245, 158, 11, 0.3); }
+  .badge-verified { background: rgba(16, 185, 129, 0.15); color: #10b981; border-color: rgba(16, 185, 129, 0.3); }
+  
+  /* Modal */
+  .modal-overlay {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.8); backdrop-filter: blur(5px);
+    z-index: 100; display: flex; align-items: center; justify-content: center; padding: 20px;
+    opacity: 0; pointer-events: none; transition: opacity 0.3s;
+  }
+  .modal-overlay.show { opacity: 1; pointer-events: auto; }
+  .modal-content {
+    background: linear-gradient(145deg, #162032, #0D1421);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 16px; width: 100%; max-width: 600px; max-height: 90vh; overflow-y: auto;
+    box-shadow: 0 25px 50px -12px rgba(0,0,0,0.8);
+    transform: translateY(20px); transition: transform 0.3s;
+  }
+  .modal-overlay.show .modal-content { transform: translateY(0); }
+</style>
+  <link rel="stylesheet" href="/css/responsive.css">
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/olpay.css">
+  <link rel="stylesheet" href="/css/experience.css">
+</head>
+<body class="antialiased selection:bg-brand selection:text-darkText">
+
+<!-- Login Screen -->
+<div id="loginScreen" class="min-h-screen flex items-center justify-center p-6 hidden">
+  <div class="glass-card w-full max-w-md p-8 rounded-2xl">
+    <div class="text-center mb-8">
+      <img src="/olpay-logo.png" alt="OLPAY" class="h-10 mx-auto mb-4">
+      <h1 class="text-2xl heading-font font-bold text-darkText mb-2">Admin Login</h1>
+      <p class="text-darkMuted text-sm bn-font">OLPAY অ্যাডমিন প্যানেলে স্বাগতম</p>
+    </div>
+    
+    <form id="loginForm" class="space-y-5">
+      <div>
+        <label class="block text-sm text-darkMuted mb-2 bn-font">Username বা Email</label>
+        <input type="text" id="username" class="w-full bg-darkBg border border-darkBorder rounded-lg px-4 py-3 text-darkText focus:outline-none focus:border-brand transition" required>
+      </div>
+      <div>
+        <label class="block text-sm text-darkMuted mb-2 bn-font">Password</label>
+        <input type="password" id="password" class="w-full bg-darkBg border border-darkBorder rounded-lg px-4 py-3 text-darkText focus:outline-none focus:border-brand transition" required>
+      </div>
+      <div id="loginError" class="hidden bg-red-500/10 border border-red-500/20 text-red-400 p-3 rounded-lg text-sm bn-font"></div>
+      <button type="submit" class="w-full bg-brand hover:bg-brandHover text-darkText font-bold py-3 rounded-lg transition bn-font">
+        লগইন করুন
+      </button>
+    </form>
+  </div>
+</div>
+
+<!-- Dashboard Layout -->
+<div id="dashboardApp" class="min-h-screen flex hidden">
+  
+  <!-- Sidebar -->
+  <aside id="mainSidebar" class="w-64 border-r border-darkBorder flex flex-col bg-darkCard fixed inset-y-0 left-0 z-40 -translate-x-full md:sticky md:translate-x-0 transition-transform duration-200 ease-out">
+    <div class="p-6 flex flex-col justify-center items-start border-b border-darkBorder mb-4">
+      <img src="/olpay-logo.png" alt="OLPAY Admin" class="h-10 mb-1">
+      <span class="text-brand text-xs font-bold tracking-widest ml-1">ADMIN PANEL</span>
+    </div>
+    
+<nav class="flex-1 px-4 space-y-2 mt-4 bn-font" id="adminSidebarNav">
+      <a href="#" onclick="switchTab('overview')" id="nav-overview" class="nav-item active flex items-center gap-3 px-4 py-3 rounded-xl text-darkMuted">
+        <i class="ph ph-squares-four text-xl"></i><span>ওভারভিউ</span>
+      </a>
+      <a href="#" onclick="switchTab('merchants')" id="nav-merchants" class="nav-item flex items-center gap-3 px-4 py-3 rounded-xl text-darkMuted">
+        <i class="ph ph-storefront text-xl"></i><span>সকল Merchant</span>
+      </a>
+      <a href="#" onclick="switchTab('sessions')" id="nav-sessions" class="nav-item flex items-center gap-3 px-4 py-3 rounded-xl text-darkMuted">
+        <i class="ph ph-list-dashes text-xl"></i><span>Transaction / Search</span>
+      </a>
+      <a href="#" onclick="switchTab('kyc')" id="nav-kyc" class="nav-item flex items-center gap-3 px-4 py-3 rounded-xl text-darkMuted hover:text-brand">
+        <i class="ph ph-identification-card text-xl"></i><span>KYC Verification</span>
+      </a>
+      <a href="#" onclick="switchTab('supportTickets')" id="nav-supportTickets" class="nav-item flex items-center gap-3 px-4 py-3 rounded-xl text-darkMuted hover:text-brand">
+        <i class="ph ph-lifebuoy text-xl"></i><span>Support Tickets</span>
+      </a>
+      <a href="#" onclick="switchTab('withdrawals')" id="nav-withdrawals" class="nav-item flex items-center gap-3 px-4 py-3 rounded-xl text-darkMuted">
+        <i class="ph ph-money text-xl"></i><span>Withdrawals</span>
+      </a>
+      <a href="#" onclick="switchTab('assets')" id="nav-assets" class="nav-item flex items-center gap-3 px-4 py-3 rounded-xl text-darkMuted">
+        <i class="ph ph-devices text-xl"></i><span>Wallets & Devices</span>
+      </a>
+      <a href="#" onclick="switchTab('staff')" id="nav-staff" class="nav-item flex items-center gap-3 px-4 py-3 rounded-xl text-darkMuted">
+        <i class="ph ph-users-three text-xl"></i><span>Staff & Roles</span>
+      </a>
+      <div class="pt-4 pb-1"><div class="text-xs font-bold text-gray-500 uppercase tracking-wider px-4">System Settings</div></div>
+      <a href="#" onclick="switchTab('pricingPlans')" id="nav-pricingPlans" class="nav-item flex items-center gap-3 px-4 py-3 rounded-xl text-darkMuted">
+        <i class="ph ph-receipt text-xl"></i><span>Billing & Plans</span>
+      </a>
+      <a href="#" onclick="switchTab('settings')" id="nav-settings" class="nav-item flex items-center gap-3 px-4 py-3 rounded-xl text-darkMuted">
+        <i class="ph ph-gear text-xl"></i><span>Global Settings</span>
+      </a>
+</nav>
+
+    <div class="p-4 border-t border-darkBorder">
+      <button onclick="logout()" class="flex items-center gap-3 px-4 py-3 rounded-xl text-red-400 hover:bg-red-500/10 transition w-full bn-font">
+        <i class="ph ph-sign-out text-xl"></i>
+        <span>লগআউট</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  
+    <!-- Mobile Header -->
+    <header class="md:hidden flex items-center justify-between bg-white border-b border-gray-200 px-4 py-3 shrink-0 sticky top-0 z-30 w-full">
+       <div class="flex items-center gap-2">
+         <div class="w-8 h-8 rounded-lg bg-brand flex items-center justify-center text-darkText font-bold">A</div>
+         <span class="font-bold text-darkBg">SuperAdmin</span>
+       </div>
+       <button id="mobileMenuBtn" class="text-gray-600 focus:outline-none p-1 rounded-md hover:bg-gray-100" type="button" aria-label="Open admin navigation" aria-controls="adminSidebarNav" aria-expanded="false">
+         <i class="ph ph-list text-2xl"></i>
+       </button>
+    </header>
+    <!-- Overlay -->
+    <div id="sidebarOverlay" class="fixed inset-0 bg-black/50 z-30 hidden md:hidden transition-opacity"></div>
+
+  <main class="flex-1 overflow-y-auto p-4 md:p-8">
+
+       <div class="flex max-w-md mx-auto mb-6 relative w-full">
+         <i class="ph ph-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"></i>
+         <input type="text" id="globalSearchInput" placeholder="Search TrxID or Customer Phone..." class="w-full bg-darkCard border border-darkBorder rounded-lg pl-10 pr-4 py-3 outline-none focus:border-brand text-darkText" onkeypress="if(event.key==='Enter') performGlobalSearch()">
+         <button onclick="performGlobalSearch()" class="absolute right-2 top-1/2 -translate-y-1/2 bg-brand text-white px-4 py-1.5 rounded-md font-bold hover:bg-brandHover transition">Search</button>
+       </div>
+
+    
+    <!-- Overview Tab -->
+    <div id="tab-overview" class="tab-content">
+      <h2 class="text-2xl font-bold mb-6 bn-font">সিস্টেম ওভারভিউ</h2>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+        <!-- Stat Cards -->
+        <div class="glass-card p-6 rounded-2xl">
+          <div class="text-darkMuted text-sm mb-2 bn-font">মোট Merchant</div>
+          <div class="text-3xl font-bold heading-font" id="stat-merchants">0</div>
+        </div>
+        <div class="glass-card p-6 rounded-2xl">
+          <div class="text-darkMuted text-sm mb-2 bn-font">মোট Session</div>
+          <div class="text-3xl font-bold heading-font" id="stat-sessions">0</div>
+        </div>
+        <div class="glass-card p-6 rounded-2xl">
+          <div class="text-darkMuted text-sm mb-2 bn-font">Verified Payment</div>
+          <div class="text-3xl font-bold heading-font text-green-400" id="stat-verified">0</div>
+        </div>
+        <div class="glass-card p-6 rounded-2xl border-l-2 border-l-brand">
+          <div class="text-brand text-sm mb-2 bn-font">মোট Revenue</div>
+          <div class="text-3xl font-bold heading-font">৳<span id="stat-revenue">0</span></div>
+        </div>
+      </div>
+      
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="glass-card rounded-2xl overflow-hidden">
+          <div class="p-5 border-b border-darkBorder bg-gray-50 font-semibold bn-font text-sm">Top Merchants</div>
+          <div class="p-5">
+            <div class="overflow-x-auto"><table class="w-full text-left text-sm" id="topMerchantsTable">
+              <tbody class="divide-y divide-darkBorder"></tbody>
+            </table>
+          </div>
+        </div>
+        </div>
+        <div class="glass-card p-6 rounded-2xl flex flex-col justify-center items-center text-center relative w-full h-[300px]">
+           <canvas id="revenueChart" class="w-full h-full"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- Merchants Tab -->
+    <div id="tab-merchants" class="tab-content hidden">
+      <h2 class="text-2xl font-bold mb-6 bn-font">সকল Merchant</h2>
+      <div class="glass-card rounded-2xl overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left modern-table">
+            <thead>
+              <tr>
+                <th>বিজনেস নাম</th>
+                <th>ইমেইল</th>
+                <th>স্ট্যাটাস</th>
+                <th>যোগ হয়েছে</th>
+                <th>অ্যাকশন</th>
+              </tr>
+            </thead>
+            <tbody id="merchantsTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sessions Tab -->
+    <div id="tab-sessions" class="tab-content hidden">
+      <h2 class="text-2xl font-bold mb-6 bn-font">সকল Transaction (Sessions)</h2>
+      <div class="glass-card rounded-2xl overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left modern-table">
+            <thead>
+              <tr>
+                <th>Product</th>
+                <th>Amount</th>
+                <th>TrxID</th>
+                <th>Status</th>
+                <th>Date</th>
+              </tr>
+            </thead>
+            <tbody id="sessionsTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Payouts Tab -->
+    <div id="tab-withdrawals" class="tab-content hidden">
+      <div class="flex items-center justify-between mb-8">
+        <h2 class="text-2xl font-bold">পে-আউট রিকোয়েস্ট (Affiliates)</h2>
+      </div>
+      <div class="bg-darkCard border border-darkBorder rounded-2xl p-6">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left" id="adminWithdrawalsTable">
+            <thead>
+              <tr class="text-darkMuted text-sm border-b border-darkBorder">
+                <th class="py-3 px-4">Date</th>
+                <th class="py-3 px-4">Merchant ID</th>
+                <th class="py-3 px-4">Amount</th>
+                <th class="py-3 px-4">Account</th>
+                <th class="py-3 px-4">Status</th>
+                <th class="py-3 px-4 text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-darkBorder text-sm"></tbody>
+          </table>
+          <p id="adminWithdrawalsEmpty" class="text-center py-6 text-gray-500 hidden">No payout requests found.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- System Logs Tab -->
+    <div id="tab-systemLogs" class="tab-content hidden">
+      <div class="flex items-center justify-between mb-8">
+        <h2 class="text-2xl font-bold">সিস্টেম লগস (System Logs)</h2>
+      </div>
+      <div class="bg-darkCard border border-darkBorder rounded-2xl p-6">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left" id="adminLogsTable">
+            <thead>
+              <tr class="text-darkMuted text-sm border-b border-darkBorder">
+                <th class="py-3 px-4">Time</th>
+                <th class="py-3 px-4">Event</th>
+                <th class="py-3 px-4">Details</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-darkBorder text-sm"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Settings Tab -->
+    <div id="tab-settings" class="tab-content hidden">
+      <div class="flex items-center justify-between mb-6">
+        <h2 class="text-2xl font-bold text-darkText">Global Settings</h2>
+        <button onclick="saveAllSettings()" class="bg-brand text-white px-5 py-2 rounded-lg font-bold text-sm">সব Save করুন</button>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Platform Config -->
+        <div class="bg-darkCard border border-darkBorder rounded-2xl p-6">
+          <h3 class="font-bold text-darkText mb-4 flex items-center gap-2"><i class="ph ph-sliders text-brand text-xl"></i> Platform Configuration</h3>
+          <div class="space-y-4">
+            <div>
+              <label class="block text-sm font-semibold text-darkMuted mb-1">Site Name</label>
+              <input id="cfg-site_name" type="text" class="w-full p-2.5 border border-darkBorder rounded-lg bg-darkBg text-darkText focus:border-brand outline-none" placeholder="OLPAY">
+            </div>
+            <div>
+              <label class="block text-sm font-semibold text-darkMuted mb-1">Platform Fee (%)</label>
+              <input id="cfg-platform_fee_percent" type="number" step="0.1" class="w-full p-2.5 border border-darkBorder rounded-lg bg-darkBg text-darkText focus:border-brand outline-none" placeholder="0">
+            </div>
+            <div>
+              <label class="block text-sm font-semibold text-darkMuted mb-1">Min Deposit Amount (৳)</label>
+              <input id="cfg-min_deposit_amount" type="number" class="w-full p-2.5 border border-darkBorder rounded-lg bg-darkBg text-darkText focus:border-brand outline-none" placeholder="100">
+            </div>
+            <div>
+              <label class="block text-sm font-semibold text-darkMuted mb-1">Support Email</label>
+              <input id="cfg-support_email" type="email" class="w-full p-2.5 border border-darkBorder rounded-lg bg-darkBg text-darkText focus:border-brand outline-none" placeholder="support@olpay.com">
+            </div>
+            <div>
+              <label class="block text-sm font-semibold text-darkMuted mb-1">Support WhatsApp</label>
+              <input id="cfg-support_whatsapp" type="text" class="w-full p-2.5 border border-darkBorder rounded-lg bg-darkBg text-darkText focus:border-brand outline-none" placeholder="01XXXXXXXXX">
+            </div>
+            <div class="flex items-center gap-3 p-3 bg-darkBg rounded-lg">
+              <input id="cfg-maintenance_mode" type="checkbox" class="w-5 h-5 accent-brand cursor-pointer">
+              <label for="cfg-maintenance_mode" class="text-sm font-semibold text-darkText cursor-pointer">Maintenance Mode (সাইট বন্ধ)</label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Homepage Popup -->
+        <div class="bg-darkCard border border-darkBorder rounded-2xl p-6">
+          <h3 class="font-bold text-darkText mb-4 flex items-center gap-2"><i class="ph ph-megaphone text-blue-500 text-xl"></i> Homepage Popup / Announcement</h3>
+          <div class="space-y-4">
+            <div class="flex items-center gap-3 p-3 bg-darkBg rounded-lg">
+              <input id="popup-enabled" type="checkbox" class="w-5 h-5 accent-brand cursor-pointer">
+              <label for="popup-enabled" class="text-sm font-semibold text-darkText cursor-pointer">Homepage-এ Popup দেখাও</label>
+            </div>
+            <div>
+              <label class="block text-sm font-semibold text-darkMuted mb-1">Popup Title</label>
+              <input id="popup-title" type="text" class="w-full p-2.5 border border-darkBorder rounded-lg bg-darkBg text-darkText focus:border-brand outline-none" placeholder="নতুন আপডেট!">
+            </div>
+            <div>
+              <label class="block text-sm font-semibold text-darkMuted mb-1">Popup Message</label>
+              <textarea id="popup-message" rows="3" class="w-full p-2.5 border border-darkBorder rounded-lg bg-darkBg text-darkText focus:border-brand outline-none" placeholder="আপনার মেসেজ লিখুন..."></textarea>
+            </div>
+            <div>
+              <label class="block text-sm font-semibold text-darkMuted mb-1">Type</label>
+              <select id="popup-type" class="w-full p-2.5 border border-darkBorder rounded-lg bg-darkBg text-darkText focus:border-brand outline-none">
+                <option value="info">📢 Info</option>
+                <option value="success">✅ Success</option>
+                <option value="warning">⚠️ Warning</option>
+                <option value="danger">🚨 Danger</option>
+              </select>
+            </div>
+            <button onclick="savePopup()" class="w-full bg-blue-600 text-white py-2.5 rounded-lg font-bold hover:bg-blue-700 transition">Popup Save করুন</button>
+          </div>
+        </div>
+
+        <!-- Homepage Content -->
+        <div class="bg-darkCard border border-darkBorder rounded-2xl p-6 md:col-span-2">
+          <h3 class="font-bold text-darkText mb-4 flex items-center gap-2"><i class="ph ph-browser text-brand text-xl"></i> Homepage Content</h3>
+          <p class="text-xs text-darkMuted mb-4">এই fields পরিবর্তন করলে public home page-এর content backend থেকে আপডেট হবে।</p>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div><label class="block text-sm font-semibold text-darkMuted mb-1">Hero eyebrow</label><input id="cfg-homepage_hero_eyebrow" type="text" class="w-full p-2.5 border border-darkBorder rounded-lg bg-darkBg text-darkText outline-none"></div>
+            <div><label class="block text-sm font-semibold text-darkMuted mb-1">Hero note</label><input id="cfg-homepage_hero_note" type="text" class="w-full p-2.5 border border-darkBorder rounded-lg bg-darkBg text-darkText outline-none"></div>
+            <div class="md:col-span-2"><label class="block text-sm font-semibold text-darkMuted mb-1">Hero title</label><textarea id="cfg-homepage_hero_title" rows="2" class="w-full p-2.5 border border-darkBorder rounded-lg bg-darkBg text-darkText outline-none"></textarea></div>
+            <div class="md:col-span-2"><label class="block text-sm font-semibold text-darkMuted mb-1">Hero description</label><textarea id="cfg-homepage_hero_description" rows="3" class="w-full p-2.5 border border-darkBorder rounded-lg bg-darkBg text-darkText outline-none"></textarea></div>
+            <div class="md:col-span-2"><label class="block text-sm font-semibold text-darkMuted mb-1">Android app title</label><input id="cfg-homepage_app_title" type="text" class="w-full p-2.5 border border-darkBorder rounded-lg bg-darkBg text-darkText outline-none"></div>
+            <div><label class="block text-sm font-semibold text-darkMuted mb-1">Footer email</label><input id="cfg-homepage_footer_email" type="email" class="w-full p-2.5 border border-darkBorder rounded-lg bg-darkBg text-darkText outline-none"></div>
+            <div><label class="block text-sm font-semibold text-darkMuted mb-1">Footer copyright</label><input id="cfg-homepage_footer_copyright" type="text" class="w-full p-2.5 border border-darkBorder rounded-lg bg-darkBg text-darkText outline-none"></div>
+          </div>
+          <div class="mt-6 border-t border-darkBorder pt-5">
+            <div class="flex items-center justify-between gap-3 mb-2">
+              <label for="homepage-config-json" class="text-sm font-semibold text-darkMuted">Complete homepage JSON configuration</label>
+              <button type="button" onclick="resetHomepageConfig()" class="text-xs px-3 py-1.5 rounded bg-gray-200 text-gray-700">ডিফল্টে Reset</button>
+            </div>
+            <textarea id="homepage-config-json" rows="16" spellcheck="false" class="w-full p-3 font-mono text-xs border border-darkBorder rounded-lg bg-darkBg text-darkText outline-none focus:border-brand" placeholder='{"sections":{"hero":true}}'></textarea>
+            <p class="text-xs text-darkMuted mt-2">JSON অবশ্যই valid হতে হবে। sections-এর boolean দিয়ে প্রতিটি homepage section চালু/বন্ধ করুন।</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    
+    <!-- Support Tickets Tab -->
+    <div id="tab-supportTickets" class="tab-content hidden">
+      <div class="flex items-center justify-between mb-8">
+        <h2 class="text-2xl font-bold">সাপোর্ট টিকেট</h2>
+        <button class="bg-brand text-white px-4 py-2 rounded font-bold hover:bg-brandHover">Filter: Unresolved</button>
+      </div>
+      <div class="bg-darkCard border border-darkBorder rounded-2xl overflow-hidden">
+        <table class="w-full text-left text-sm">
+           <thead class="bg-darkBg text-darkMuted text-xs uppercase tracking-wider">
+              <tr><th class="p-4">Merchant</th><th class="p-4">Subject</th><th class="p-4">Message</th><th class="p-4">Status</th><th class="p-4">Action</th></tr>
+           </thead>
+           <tbody id="supportTicketsBody">
+              <tr class="border-b border-darkBorder/50">
+                 <td class="p-4 font-mono text-brand">#TCK-0992</td>
+                 <td class="p-4">OQTRIVAX LAB</td>
+                 <td class="p-4">API Webhook not firing</td>
+                 <td class="p-4"><span class="px-2 py-1 bg-yellow-500/20 text-yellow-500 rounded text-xs">Open</span></td>
+                 <td class="p-4"><button class="text-blue-400 hover:text-darkText">Reply</button></td>
+              </tr>
+           </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Pricing Plans Tab -->
+    
+    <!-- Billing & Subscriptions Tab -->
+    <div id="tab-pricingPlans" class="tab-content hidden">
+      <div class="flex justify-between items-center mb-6">
+        <h2 class="text-2xl font-bold bn-font">Billing & Subscriptions</h2>
+        <div class="flex gap-2">
+          <button onclick="document.getElementById('addPlanModal').classList.remove('hidden')" class="bg-brand text-white px-4 py-2 rounded-lg font-bold text-sm">+ Add Plan</button>
+          <button onclick="document.getElementById('addSmsPackageModal').classList.remove('hidden')" class="bg-blue-600 text-white px-4 py-2 rounded-lg font-bold text-sm">+ Add SMS Package</button>
+        </div>
+      </div>
+      
+      <!-- Subscription Plans Section -->
+      <h3 class="text-xl font-bold mb-4 text-darkText bn-font">Subscription Plans</h3>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8" id="plansContainer">
+        <!-- Plans populated by JS -->
+      </div>
+      
+      <!-- SMS Credits Packages Section -->
+      <h3 class="text-xl font-bold mb-4 text-darkText bn-font">Buy More Credits (SMS)</h3>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8" id="smsPackagesContainer">
+        <!-- SMS packages populated by JS -->
+      </div>
+      
+      <!-- Add Funds Settings -->
+      <h3 class="text-xl font-bold mb-4 text-darkText bn-font">Add Funds (Manual Deposit)</h3>
+      <div class="glass-card p-6 rounded-2xl">
+         <p class="text-gray-400 mb-4 text-sm">Configure minimum add-fund amounts and deposit instructions for merchants.</p>
+         <div class="flex items-center gap-4">
+            <input type="number" placeholder="Min Deposit (e.g. 500)" class="w-48 bg-darkBg border border-darkBorder rounded-lg p-2 text-darkText">
+            <button class="bg-gray-700 text-white px-4 py-2 rounded font-bold">Save Settings</button>
+         </div>
+      </div>
+    </div>
+
+    <!-- Modals -->
+    <!-- Add Subscription Plan Modal -->
+    <div id="addPlanModal" class="fixed inset-0 bg-black/60 z-50 hidden flex items-center justify-center p-4">
+      <div class="bg-darkCard border border-darkBorder rounded-2xl w-full max-w-md shadow-2xl overflow-hidden relative">
+        <div class="p-6 border-b border-darkBorder flex justify-between items-center">
+          <h3 class="text-xl font-bold text-darkText bn-font">Add Subscription Plan</h3>
+          <button onclick="document.getElementById('addPlanModal').classList.add('hidden')" class="text-gray-400 hover:text-gray-200"><i class="ph ph-x text-2xl"></i></button>
+        </div>
+        <div class="p-6">
+          <form id="formAddPlan" class="space-y-4">
+            <div>
+              <label class="block text-sm font-semibold text-gray-700 mb-1">Plan Name</label>
+              <input type="text" id="planName" required class="w-full p-2.5 bg-darkBg border border-darkBorder rounded-lg outline-none focus:border-brand text-darkText">
+            </div>
+            <div class="grid grid-cols-2 gap-4">
+              <div>
+                <label class="block text-sm font-semibold text-gray-700 mb-1">Regular Price (৳)</label>
+                <input type="number" id="planPrice" required class="w-full p-2.5 bg-darkBg border border-darkBorder rounded-lg outline-none focus:border-brand text-darkText">
+              </div>
+              <div>
+                <label class="block text-sm font-semibold text-gray-700 mb-1">Discount Price (৳)</label>
+                <input type="number" id="planDiscount" placeholder="Optional" class="w-full p-2.5 bg-darkBg border border-darkBorder rounded-lg outline-none focus:border-brand text-darkText">
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-4">
+              <div>
+                <label class="block text-sm font-semibold text-gray-700 mb-1">Monthly Trx Limit</label>
+                <input type="number" id="planTrxLimit" placeholder="-1 for Unlimited" class="w-full p-2.5 bg-darkBg border border-darkBorder rounded-lg outline-none focus:border-brand text-darkText">
+              </div>
+              <div>
+                <label class="block text-sm font-semibold text-gray-700 mb-1">Wallet Limit</label>
+                <input type="number" id="planWalletLimit" required class="w-full p-2.5 bg-darkBg border border-darkBorder rounded-lg outline-none focus:border-brand text-darkText">
+              </div>
+            </div>
+            <div class="pt-4">
+              <button type="submit" class="w-full bg-brand text-white py-3 rounded-lg font-bold hover:bg-brandHover transition">Create Plan</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Add SMS Package Modal -->
+    <div id="addSmsPackageModal" class="fixed inset-0 bg-black/60 z-50 hidden flex items-center justify-center p-4">
+      <div class="bg-darkCard border border-darkBorder rounded-2xl w-full max-w-md shadow-2xl overflow-hidden relative">
+        <div class="p-6 border-b border-darkBorder flex justify-between items-center">
+          <h3 class="text-xl font-bold text-darkText bn-font">Add SMS Package</h3>
+          <button onclick="document.getElementById('addSmsPackageModal').classList.add('hidden')" class="text-gray-400 hover:text-gray-200"><i class="ph ph-x text-2xl"></i></button>
+        </div>
+        <div class="p-6">
+          <form id="formAddSmsPackage" class="space-y-4">
+            <div>
+              <label class="block text-sm font-semibold text-gray-700 mb-1">Package Name (e.g. Bronze)</label>
+              <input type="text" id="smsPkgName" required class="w-full p-2.5 bg-darkBg border border-darkBorder rounded-lg outline-none focus:border-brand text-darkText">
+            </div>
+            <div>
+              <label class="block text-sm font-semibold text-gray-700 mb-1">Total Credits</label>
+              <input type="number" id="smsPkgCredits" required class="w-full p-2.5 bg-darkBg border border-darkBorder rounded-lg outline-none focus:border-brand text-darkText">
+            </div>
+            <div class="grid grid-cols-2 gap-4">
+              <div>
+                <label class="block text-sm font-semibold text-gray-700 mb-1">Regular Price (৳)</label>
+                <input type="number" id="smsPkgPrice" required class="w-full p-2.5 bg-darkBg border border-darkBorder rounded-lg outline-none focus:border-brand text-darkText">
+              </div>
+              <div>
+                <label class="block text-sm font-semibold text-gray-700 mb-1">Discount Price (৳)</label>
+                <input type="number" id="smsPkgDiscount" placeholder="Optional" class="w-full p-2.5 bg-darkBg border border-darkBorder rounded-lg outline-none focus:border-brand text-darkText">
+              </div>
+            </div>
+            <div class="pt-4">
+              <button type="submit" class="w-full bg-blue-600 text-white py-3 rounded-lg font-bold hover:bg-blue-700 transition">Create Package</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    
+    <!-- Announcements Tab -->
+    <div id="tab-announcements" class="tab-content hidden">
+      <div class="flex items-center justify-between mb-8">
+        <h2 class="text-2xl font-bold">গ্লোবাল নোটিশ বোর্ড</h2>
+      </div>
+      <div class="bg-darkCard border border-darkBorder rounded-2xl p-6">
+         <form id="noticeForm" class="max-w-2xl space-y-4">
+            <div>
+              <label class="block text-sm text-darkMuted mb-2">নোটিশ টাইটেল</label>
+              <input type="text" id="noticeTitle" placeholder="e.g. Scheduled Maintenance" class="w-full bg-darkBg border border-darkBorder rounded-lg px-4 py-3 text-darkText focus:border-brand outline-none" required>
+            </div>
+            <div>
+              <label class="block text-sm text-darkMuted mb-2">মেসেজ</label>
+              <textarea id="noticeMessage" rows="4" placeholder="Type your notice here..." class="w-full bg-darkBg border border-darkBorder rounded-lg px-4 py-3 text-darkText focus:border-brand outline-none" required></textarea>
+            </div>
+            <div class="flex items-center gap-3">
+               <button type="submit" class="bg-brand text-white px-6 py-3 rounded-lg font-bold">Publish Notice</button>
+               <label class="flex items-center gap-2 text-sm text-darkMuted"><input type="checkbox" checked> Send Email Alert</label>
+            </div>
+         </form>
+      </div>
+    </div>
+
+    
+    <!-- KYC Tab -->
+    <div id="tab-kyc" class="tab-content hidden">
+      <div class="flex items-center justify-between mb-8">
+        <h2 class="text-2xl font-bold">KYC ভেরিফিকেশন</h2>
+      </div>
+      <ol class="mb-6 grid gap-3 md:grid-cols-3" aria-label="KYC review steps">
+        <li class="rounded-xl border border-darkBorder bg-darkCard p-4">
+          <span class="mb-2 inline-flex h-7 w-7 items-center justify-center rounded-full bg-blue-100 text-sm font-bold text-blue-700">1</span>
+          <h3 class="font-bold text-darkText">Merchant submits documents</h3>
+          <p class="mt-1 text-xs text-darkMuted">Check the submitted identity document and submission date.</p>
+        </li>
+        <li class="rounded-xl border border-darkBorder bg-darkCard p-4">
+          <span class="mb-2 inline-flex h-7 w-7 items-center justify-center rounded-full bg-yellow-100 text-sm font-bold text-yellow-700">2</span>
+          <h3 class="font-bold text-darkText">Admin reviews documents</h3>
+          <p class="mt-1 text-xs text-darkMuted">Open the document, then approve it or reject it with a reason.</p>
+        </li>
+        <li class="rounded-xl border border-darkBorder bg-darkCard p-4">
+          <span class="mb-2 inline-flex h-7 w-7 items-center justify-center rounded-full bg-green-100 text-sm font-bold text-green-700">3</span>
+          <h3 class="font-bold text-darkText">Merchant gets a decision</h3>
+          <p class="mt-1 text-xs text-darkMuted">Verified merchants are unlocked; rejected merchants see your reason and can resubmit.</p>
+        </li>
+      </ol>
+      <div class="bg-darkCard border border-darkBorder rounded-2xl overflow-hidden">
+        <table class="w-full text-left text-sm">
+           <thead class="bg-darkBg text-darkMuted text-xs uppercase tracking-wider">
+              <tr><th class="p-4">Merchant</th><th class="p-4">Submitted At</th><th class="p-4">Document</th><th class="p-4">3-Step Progress</th><th class="p-4">Action</th></tr>
+           </thead>
+           <tbody id="kycTableBody">
+           </tbody>
+        </table>
+      </div>
+    </div>
+
+<!-- Admin Staff Tab -->
+    <div id="tab-adminStaff" class="tab-content hidden">
+      <div class="flex items-center justify-between mb-8">
+        <h2 class="text-2xl font-bold">অ্যাডমিন ও স্টাফ</h2>
+        <button class="bg-brand text-white px-4 py-2 rounded font-bold hover:bg-brandHover">+ Add Staff</button>
+      </div>
+      <div class="bg-darkCard border border-darkBorder rounded-2xl p-6 text-center">
+         <p class="text-darkMuted">Currently only 1 SuperAdmin is registered.</p>
+      </div>
+    </div>
+
+<div id="tab-adminSettings" class="tab-content hidden">
+      <div class="flex items-center justify-between mb-8">
+        <h2 class="text-2xl font-bold">প্ল্যাটফর্ম সেটিংস</h2>
+      </div>
+      <div class="bg-darkCard border border-darkBorder rounded-2xl p-6">
+         <form id="adminSettingsForm" class="max-w-lg space-y-5">
+            <div>
+              <label class="block text-sm text-darkMuted mb-2 bn-font">OLPAY Platform Fee (%)</label>
+              <input type="number" value="1.5" class="w-full bg-darkBg border border-darkBorder rounded-lg px-4 py-3 text-darkText focus:border-brand outline-none" required>
+            </div>
+            <div>
+              <label class="block text-sm text-darkMuted mb-2 bn-font">Global SMTP Host (Email Alerts)</label>
+              <input type="text" value="smtp.gmail.com" class="w-full bg-darkBg border border-darkBorder rounded-lg px-4 py-3 text-darkText focus:border-brand outline-none" required>
+            </div>
+            <button type="submit" class="bg-brand text-white px-6 py-3 rounded-lg font-bold">Save Settings</button>
+         </form>
+      </div>
+    </div>
+
+  
+    <!-- Search / Sessions Tab Header (we can merge search into sessions) -->
+    
+    <!-- Assets Tab -->
+    <div id="tab-assets" class="tab-content hidden">
+      <h2 class="text-2xl font-bold mb-6 bn-font">Global Wallets & Devices</h2>
+      
+      <h3 class="text-xl font-bold mb-4 text-darkText">Connected Wallets</h3>
+      <div class="glass-card rounded-2xl overflow-hidden mb-8">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left modern-table">
+            <thead>
+              <tr><th>Merchant</th><th>Type</th><th>Number</th><th>Status</th></tr>
+            </thead>
+            <tbody id="adminWalletsBody"></tbody>
+          </table>
+        </div>
+      </div>
+      
+      <h3 class="text-xl font-bold mb-4 text-darkText">Active Android Devices</h3>
+      <div class="glass-card rounded-2xl overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left modern-table">
+            <thead>
+              <tr><th>Merchant</th><th>Device Name</th><th>Battery</th><th>Last Sync</th></tr>
+            </thead>
+            <tbody id="adminDevicesBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Staff Tab -->
+    <div id="tab-staff" class="tab-content hidden">
+      <div class="flex justify-between items-center mb-6">
+        <h2 class="text-2xl font-bold bn-font">Staff Roles</h2>
+        <button onclick="document.getElementById('addStaffModal').classList.remove('hidden')" class="bg-brand text-white px-4 py-2 rounded-lg font-bold">Add Staff</button>
+      </div>
+      <div class="glass-card rounded-2xl overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left modern-table">
+            <thead>
+              <tr><th>Username</th><th>Email</th><th>Permissions</th><th>Last Login</th></tr>
+            </thead>
+            <tbody id="staffBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- Merchant Detail Modal -->
+<div id="merchantModal" class="modal-overlay">
+  <div class="modal-content">
+    <div class="flex items-center justify-between p-5 border-b border-darkBorder bg-gray-50">
+      <h3 class="text-lg font-bold" id="modalBusinessName">Merchant Name</h3>
+      <button onclick="closeModal()" class="text-darkMuted hover:text-darkText transition"><i class="ph ph-x text-xl"></i></button>
+    </div>
+    <div class="p-6 space-y-6">
+      
+      <!-- Modal Stats -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+         <div class="bg-darkBg border border-darkBorder rounded-xl p-4">
+           <div class="text-xs text-darkMuted uppercase mb-1">Revenue</div>
+           <div class="text-xl font-bold text-green-400">৳<span id="modalRevenue">0</span></div>
+         </div>
+         <div class="bg-darkBg border border-darkBorder rounded-xl p-4">
+           <div class="text-xs text-darkMuted uppercase mb-1">Total Sessions</div>
+           <div class="text-xl font-bold" id="modalSessions">0</div>
+         </div>
+         <div class="bg-darkBg border border-darkBorder rounded-xl p-4">
+           <div class="text-xs text-darkMuted uppercase mb-1">Joined</div>
+           <div class="text-sm font-semibold mt-1" id="modalJoined">-</div>
+         </div>
+      </div>
+      
+      <!-- API Key & Email -->
+      <div class="space-y-3 text-sm">
+         <div class="flex"><span class="w-24 text-darkMuted">Email:</span><span id="modalEmail" class="font-mono text-xs"></span></div>
+         <div class="flex"><span class="w-24 text-darkMuted">API Key:</span><span id="modalApiKey" class="font-mono text-xs text-brand"></span></div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+const API_URL = '/api/admin';
+let token = localStorage.getItem('adminToken');
+
+function $(id) { return document.getElementById(id); }
+
+// ----- Init -----
+async function init() {
+  if (!token) return showLogin();
+  
+  try {
+    await fetchStats();
+    showDashboard();
+    
+    // Fetch in parallel so one failure doesn't block others
+    Promise.allSettled([
+      fetchMerchants(),
+      fetchSessions(),
+      fetchTickets(),
+      fetchPlans(),
+      fetchKYC()
+    ]).then(() => {
+      // Switch to overview by default if no hash is set
+      switchTab('overview');
+    });
+  } catch (err) {
+    console.error(err);
+    showLogin();
+  }
+}
+
+// ----- Auth -----
+function showLogin() {
+  $('loginScreen').classList.remove('hidden');
+  $('dashboardApp').classList.add('hidden');
+}
+
+function showDashboard() {
+  $('loginScreen').classList.add('hidden');
+  $('dashboardApp').classList.remove('hidden');
+}
+
+$('loginForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const username = $('username').value;
+  const password = $('password').value;
+  try {
+    const res = await fetch(API_URL + '/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ username, password })
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.message || 'Login failed');
+    token = data.token;
+    localStorage.setItem('adminToken', token);
+    init();
+  } catch (err) {
+    $('loginError').textContent = err.message;
+    $('loginError').classList.remove('hidden');
+  }
+});
+
+function logout() {
+  localStorage.removeItem('adminToken');
+  location.reload();
+}
+
+// ----- Utils -----
+function formatMoney(amount) {
+  return Number(amount).toLocaleString('en-BD');
+}
+function formatDate(dateString) {
+  if (!dateString) return 'N/A';
+  return new Date(dateString).toLocaleDateString('bn-BD', {
+    year: 'numeric', month: 'short', day: 'numeric'
+  });
+}
+
+async function apiFetch(endpoint, options = {}) {
+  options.headers = { ...options.headers, 'Authorization': 'Bearer ' + token };
+  const res = await fetch(API_URL + endpoint, options);
+  if (res.status === 401) { logout(); throw new Error('Unauthorized'); }
+  return res.json();
+}
+
+// ----- Tabs -----
+function switchTab(tabId) {
+  document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+  document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active', 'text-brand'));
+  
+  $('tab-' + tabId).classList.remove('hidden');
+  $('nav-' + tabId).classList.add('active', 'text-brand');
+
+  if (tabId === 'merchants') fetchMerchants();
+}
+
+// ----- Data Fetching -----
+async function fetchStats() {
+  const data = await apiFetch('/stats');
+  $('stat-merchants').textContent = data.merchants;
+  $('stat-sessions').textContent = data.sessions;
+  $('stat-verified').textContent = data.verified_count;
+  $('stat-revenue').textContent = formatMoney(data.verified_amount);
+  
+  $('topMerchantsTable').innerHTML = data.top_merchants.map(m => `
+    <tr>
+      <td class="py-3 px-2 font-medium">${m.business_name}</td>
+      <td class="py-3 px-2 text-right text-green-400 font-bold heading-font">৳${formatMoney(m.revenue)}</td>
+    </tr>
+  `).join('');
+  if(typeof renderChart === 'function') renderChart(data);
+}
+
+async function fetchMerchants() {
+  const tableBody = $('merchantsTableBody');
+  tableBody.innerHTML = '<tr><td colspan="5" class="py-6 text-center text-darkMuted">Loading merchants…</td></tr>';
+  try {
+    const data = await apiFetch('/merchants');
+    if (!Array.isArray(data.merchants)) {
+      throw new Error(data.message || 'Invalid merchant response');
+    }
+    if (data.merchants.length === 0) {
+      tableBody.innerHTML = '<tr><td colspan="5" class="py-6 text-center text-darkMuted">No merchants found.</td></tr>';
+      return;
+    }
+    tableBody.innerHTML = data.merchants.map(m => `
+    <tr>
+      <td class="font-bold">${m.business_name}</td>
+      <td class="text-sm text-darkMuted">${m.email}</td>
+      <td>
+        <span class="badge ${m.account_status === 'active' ? 'badge-active' : 'badge-pending'}">
+          ${m.account_status === 'active' ? 'Active' : 'Pending'}
+        </span>
+      </td>
+      <td class="text-xs text-darkMuted bn-font">${formatDate(m.created_at)}</td>
+      <td>
+        <div class="flex gap-2">
+          <button onclick="viewMerchant('${m.id}')" class="px-3 py-1 bg-darkBg border border-darkBorder rounded text-xs hover:bg-white/5 transition">VIEW</button>
+          <button onclick="openEditMerchant('${m.id}')" class="px-3 py-1 bg-blue-500/20 text-blue-400 rounded text-xs hover:bg-blue-500/30 transition">EDIT</button>
+          <button onclick="impersonateMerchant('${m.id}')" class="px-3 py-1 bg-yellow-500/20 text-yellow-500 rounded text-xs hover:bg-yellow-500/30 transition font-bold">LOGIN AS</button>
+          ${m.account_status === 'pending' 
+             ? `<button onclick="toggleStatus('${m.id}', 'active')" class="px-3 py-1 bg-green-500/20 text-green-400 rounded text-xs hover:bg-green-500/30 transition">APPROVE</button>`
+             : `<button onclick="toggleStatus('${m.id}', 'pending')" class="px-3 py-1 bg-red-500/20 text-red-400 rounded text-xs hover:bg-red-500/30 transition">SUSPEND</button>`
+          }
+        </div>
+      </td>
+    </tr>
+  `).join('');
+  } catch (err) {
+    console.error('Failed to load merchants:', err);
+    tableBody.innerHTML = '<tr><td colspan="5" class="py-6 text-center text-red-400">Unable to load merchant data. Please refresh and try again.</td></tr>';
+  }
+}
+
+async function fetchSessions() {
+  const data = await apiFetch('/sessions?limit=20');
+  $('sessionsTableBody').innerHTML = data.sessions.map(s => `
+    <tr>
+      <td class="font-medium text-sm">${s.product_name}</td>
+      <td class="heading-font font-bold">৳${formatMoney(s.amount)}</td>
+      <td class="font-mono text-xs text-darkMuted">${s.trx_id || '—'}</td>
+      <td>
+        <span class="badge ${s.status === 'verified' ? 'badge-verified' : 'badge-pending'}">
+          ${s.status.toUpperCase()}
+        </span>
+      </td>
+      <td class="text-xs text-darkMuted bn-font">${formatDate(s.created_at)}</td>
+    </tr>
+  `).join('');
+}
+
+
+async function fetchTickets() {
+  try {
+    const data = await apiFetch('/tickets');
+    const tbody = document.querySelector('#tab-supportTickets tbody');
+    if(!tbody) return;
+    tbody.innerHTML = data.tickets.map(t => `
+      <tr class="border-b border-darkBorder/50 hover:bg-white/5 transition">
+         <td class="p-4 font-mono text-brand">#TCK-${t.id.toString().padStart(4, '0')}</td>
+         <td class="p-4 font-bold">${t.business_name || 'Unknown'}</td>
+         <td class="p-4">${t.subject}</td>
+         <td class="p-4">
+            <span class="px-2 py-1 ${t.status === 'open' ? 'bg-yellow-500/20 text-yellow-500' : 'bg-green-500/20 text-green-400'} rounded text-xs">
+              ${t.status.toUpperCase()}
+            </span>
+         </td>
+         <td class="p-4">
+            ${t.status === 'open' 
+               ? `<button onclick="resolveTicket('${t.id}')" class="px-3 py-1 bg-green-500/20 text-green-400 rounded text-xs hover:bg-green-500/30">MARK RESOLVED</button>` 
+               : `<button class="text-darkMuted text-xs" disabled>RESOLVED</button>`
+            }
+         </td>
+      </tr>
+    `).join('');
+  } catch(e) { console.error("Ticket error", e); }
+}
+
+window.resolveTicket = async function(id) {
+  if(!confirm("Mark as resolved?")) return;
+  await apiFetch('/tickets/' + id, { method: 'PATCH', headers:{'Content-Type':'application/json'}, body: JSON.stringify({status: 'resolved'}) });
+  fetchTickets();
+};
+
+async function fetchPlans() {
+  try {
+    const data = await apiFetch('/plans');
+    const container = document.querySelector('#tab-pricingPlans .grid');
+    if(!container) return;
+    container.innerHTML = data.plans.map(p => `
+      <div class="bg-darkCard border border-darkBorder rounded-2xl p-6">
+        <h3 class="text-xl font-bold mb-2">${p.name}</h3>
+        <p class="text-3xl font-bold text-brand mb-4">৳${p.price}<span class="text-sm text-darkMuted">/mo</span></p>
+        <ul class="text-darkMuted text-sm space-y-2 mb-6">
+           <li>✔ ${p.monthly_trx_limit === -1 ? 'Unlimited' : p.monthly_trx_limit} Transactions/mo</li>
+           <li>✔ ${p.wallet_limit} Wallets Limit</li>
+        </ul>
+        <button class="w-full border border-darkBorder py-2 rounded hover:bg-white/5">Active</button>
+      </div>
+    `).join('');
+  } catch(e) { console.error("Plan error", e); }
+}
+
+
+async function fetchKYC() {
+  try {
+    const data = await apiFetch('/kyc-requests');
+    const tbody = document.querySelector('#kycTableBody');
+    if(!tbody) return;
+    const escapeKycHtml = value => String(value ?? '').replace(/[&<>"']/g, char => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[char]));
+    tbody.innerHTML = data.requests.map(r => {
+      const currentStatus = ['pending', 'verified', 'rejected'].includes(r.kyc_status) ? r.kyc_status : 'pending';
+      const progressSteps = [
+        {label: 'Submitted', complete: true},
+        {label: 'Admin review', complete: currentStatus !== 'pending', active: currentStatus === 'pending'},
+        {label: currentStatus === 'verified' ? 'Verified' : currentStatus === 'rejected' ? 'Rejected' : 'Decision', complete: currentStatus === 'verified', rejected: currentStatus === 'rejected', active: currentStatus === 'pending'}
+      ];
+      const progressHtml = `<ol class="min-w-40 space-y-2" aria-label="KYC status: ${escapeKycHtml(currentStatus)}">${progressSteps.map((step, index) => {
+        const colors = step.rejected ? 'bg-red-100 text-red-700' : step.complete ? 'bg-green-100 text-green-700' : step.active ? 'bg-yellow-100 text-yellow-800' : 'bg-gray-100 text-gray-500';
+        return `<li class="flex items-start gap-2"><span class="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full ${colors} text-[10px] font-bold">${step.complete ? '✓' : index + 1}</span><span class="pt-0.5 text-xs ${step.active ? 'font-bold text-yellow-800' : step.rejected ? 'font-bold text-red-700' : 'text-darkMuted'}">${step.label}</span></li>`;
+      }).join('')}</ol>`;
+      let docType = 'Document';
+      let docLinksHtml = '';
+
+      if (r.kyc_document_url && r.kyc_document_url.startsWith('{')) {
+        try {
+          const parsed = JSON.parse(r.kyc_document_url);
+          docType = parsed.type || 'Document';
+          if (parsed.files && parsed.files.length > 1) {
+            docLinksHtml = `<a href="${parsed.files[0]}" target="_blank" class="text-brand hover:underline font-bold mr-2">Front Part ↗</a>` +
+                           `<a href="${parsed.files[1]}" target="_blank" class="text-blue-600 hover:underline font-bold">Back Part ↗</a>`;
+          } else if (parsed.files && parsed.files.length === 1) {
+            docLinksHtml = `<a href="${parsed.files[0]}" target="_blank" class="text-brand hover:underline font-bold">View ${docType} ↗</a>`;
+          }
+        } catch(e) {}
+      }
+
+      if (!docLinksHtml) {
+        docLinksHtml = `<a href="${r.kyc_document_url}" target="_blank" class="text-brand hover:underline font-bold">View Document ↗</a>`;
+      }
+
+      return `
+        <tr class="border-b border-darkBorder/50 hover:bg-black/5 transition text-darkText">
+           <td class="p-4 font-bold">${r.business_name} <br><span class="text-xs text-darkMuted font-normal">${r.email}</span></td>
+           <td class="p-4 text-xs text-darkMuted">${r.kyc_submitted_at ? new Date(r.kyc_submitted_at).toLocaleString() : 'N/A'}</td>
+           <td class="p-4">
+              <span class="inline-block text-xs font-semibold px-2 py-0.5 bg-gray-100 text-gray-700 rounded mb-1">${docType}</span><br>
+              ${docLinksHtml}
+           </td>
+           <td class="p-4">${progressHtml}
+              ${currentStatus === 'rejected' && r.kyc_rejection_reason ? `<p class="mt-2 max-w-xs whitespace-normal text-xs text-red-700"><strong>Rejection reason:</strong> ${escapeKycHtml(r.kyc_rejection_reason)}</p>` : ''}
+           </td>
+           <td class="p-4">
+              ${r.kyc_status === 'pending' 
+                 ? `<button onclick="updateKYC('${r.id}', 'verified')" class="px-3 py-1 bg-green-600 text-white rounded-lg text-xs font-bold hover:bg-green-700 mr-2 shadow-sm">APPROVE</button>
+                    <button onclick="updateKYC('${r.id}', 'rejected')" class="px-3 py-1 bg-red-600 text-white rounded-lg text-xs font-bold hover:bg-red-700 shadow-sm">REJECT</button>` 
+                 : `<span class="text-darkMuted text-xs font-semibold">Completed</span>`
+              }
+           </td>
+        </tr>
+      `;
+    }).join('');
+  } catch(e) { console.error("KYC error", e); }
+}
+
+window.updateKYC = async function(id, status) {
+  let rejection_reason;
+  if (status === 'rejected') {
+    rejection_reason = prompt('Enter the reason for rejecting this KYC submission:');
+    if (rejection_reason === null) return;
+    rejection_reason = rejection_reason.trim();
+    if (!rejection_reason) {
+      alert('A rejection reason is required.');
+      return;
+    }
+  } else if (!confirm("Mark as " + status + "?")) {
+    return;
+  }
+  try {
+    const result = await apiFetch('/kyc-requests/' + encodeURIComponent(id) + '/status', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({status, rejection_reason})
+    });
+    if (!result.success) throw new Error(result.message || 'Could not update KYC status.');
+    await fetchKYC();
+  } catch (error) {
+    alert(error.message || 'Could not update KYC status.');
+  }
+};
+
+
+async function fetchWithdrawals() {
+  try {
+    const data = await apiFetch('/withdrawals');
+    const tbody = document.getElementById('withdrawalsTableBody');
+    if(!tbody) return;
+    tbody.innerHTML = data.withdrawals.map(w => `
+      <tr class="border-b border-darkBorder/50 hover:bg-white/5">
+        <td class="p-4 font-bold">${w.business_name || 'Unknown'} <br><span class="text-xs text-darkMuted font-normal">${w.email || ''}</span></td>
+        <td class="p-4 text-brand font-bold">৳${Number(w.amount).toFixed(2)}</td>
+        <td class="p-4">${w.method.toUpperCase()} <br><span class="text-xs text-darkMuted">${w.account_info}</span></td>
+        <td class="p-4">
+          <span class="px-2 py-1 ${w.status === 'pending' ? 'bg-yellow-500/20 text-yellow-500' : (w.status === 'completed' ? 'bg-green-500/20 text-green-400' : 'bg-red-500/20 text-red-400')} rounded text-xs">${w.status.toUpperCase()}</span>
+        </td>
+        <td class="p-4">
+          ${w.status === 'pending' 
+             ? `<button onclick="updateWithdrawal('${w.id}', 'completed')" class="px-3 py-1 bg-green-500/20 text-green-400 rounded text-xs hover:bg-green-500/30 mr-2">PAY</button>
+                <button onclick="updateWithdrawal('${w.id}', 'rejected')" class="px-3 py-1 bg-red-500/20 text-red-400 rounded text-xs hover:bg-red-500/30">REJECT</button>` 
+             : `<span class="text-darkMuted text-xs">Done</span>`
+          }
+        </td>
+      </tr>
+    `).join('');
+  } catch(e) { console.error(e); }
+}
+
+window.updateWithdrawal = async function(id, status) {
+  if(!confirm("Mark this payout as " + status + "?")) return;
+  await apiFetch('/withdrawals/' + id, { method: 'PATCH', headers:{'Content-Type':'application/json'}, body: JSON.stringify({status}) });
+  fetchWithdrawals();
+};
+
+async function fetchLogs() {
+  try {
+    const data = await apiFetch('/logs');
+    const container = document.getElementById('logsContainer');
+    if(!container) return;
+    container.innerHTML = data.logs.map(l => `
+      <div class="mb-2 border-b border-darkBorder/50 pb-2">
+         <span class="text-darkMuted text-xs mr-3">[${new Date(l.created_at).toISOString().replace('T', ' ').slice(0, 19)}]</span>
+         <span class="${l.level==='error'?'text-red-400':'text-blue-400'} font-bold mr-2 uppercase">${l.level}</span>
+         <span class="text-gray-700">${l.message}</span>
+      </div>
+    `).join('');
+  } catch(e) { console.error(e); }
+}
+
+async function fetchStaff() {
+  try {
+    const data = await apiFetch('/staff');
+    const tbody = document.getElementById('staffTableBody');
+    if(!tbody) return;
+    tbody.innerHTML = data.staff.map(s => `
+      <tr class="border-b border-darkBorder/50 hover:bg-white/5">
+        <td class="p-4 font-bold">${s.username}</td>
+        <td class="p-4 text-darkMuted">${s.email}</td>
+        <td class="p-4 text-xs">${s.last_login ? new Date(s.last_login).toLocaleString() : 'Never'}</td>
+        <td class="p-4 text-xs">${new Date(s.created_at).toLocaleString()}</td>
+      </tr>
+    `).join('');
+  } catch(e) { console.error(e); }
+}
+
+async function loadSettings() {
+  try {
+    const data = await apiFetch('/settings');
+    data.settings.forEach(s => {
+      const el = document.getElementById('setting_' + s.setting_key) || document.getElementById('cfg-' + s.setting_key);
+      if(el) el.value = s.setting_value;
+      if (el && el.type === 'checkbox') el.checked = s.setting_value === 'true';
+      if (s.setting_key === 'homepage_config') {
+        const editor = document.getElementById('homepage-config-json');
+        if (editor) {
+          try { editor.value = JSON.stringify(JSON.parse(s.setting_value), null, 2); }
+          catch (_) { editor.value = s.setting_value; }
+        }
+      }
+    });
+  } catch(e) { console.error(e); }
+}
+
+async function saveAllSettings() {
+  const settings = {};
+  document.querySelectorAll('[id^="cfg-"]').forEach((el) => {
+    const key = el.id.slice(4);
+    settings[key] = el.type === 'checkbox' ? String(el.checked) : el.value;
+  });
+  const editor = document.getElementById('homepage-config-json');
+  if (editor && editor.value.trim()) {
+    try { settings.homepage_config = JSON.stringify(JSON.parse(editor.value)); }
+    catch (_) { alert('Homepage JSON valid নয়।'); return; }
+  }
+  try { await apiFetch('/settings', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({ settings }) }); alert('Settings saved successfully.'); }
+  catch (error) { alert(error.message || 'Settings save failed.'); }
+}
+
+async function resetHomepageConfig() {
+  if (!confirm('Homepage configuration ডিফল্টে ফিরিয়ে দেবেন?')) return;
+  try {
+    const data = await apiFetch('/settings/homepage/reset', { method: 'POST' });
+    const editor = document.getElementById('homepage-config-json');
+    if (editor) editor.value = JSON.stringify(data.homepage, null, 2);
+  } catch (error) { alert(error.message || 'Reset failed.'); }
+}
+
+if(document.getElementById('newStaffForm')) {
+  document.getElementById('newStaffForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    try {
+      await apiFetch('/staff', {
+        method: 'POST',
+        headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({
+          username: document.getElementById('nsUser').value,
+          email: document.getElementById('nsEmail').value,
+          password: document.getElementById('nsPass').value
+        })
+      });
+      document.getElementById('newStaffModal').classList.add('hidden');
+      document.getElementById('newStaffForm').reset();
+      fetchStaff();
+    } catch(err) { alert("Error adding staff"); }
+  });
+}
+
+// ----- Actions -----
+async function toggleStatus(id, status) {
+  if(!confirm("Are you sure?")) return;
+  try {
+    await apiFetch('/merchant/' + id + '/status', {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ status })
+    });
+    fetchMerchants();
+  } catch (err) {
+    alert("Error updating status");
+  }
+}
+
+async function viewMerchant(id) {
+  const data = await apiFetch('/merchant/' + id);
+  $('modalBusinessName').textContent = data.merchant.business_name;
+  $('modalRevenue').textContent = formatMoney(data.stats.revenue);
+  $('modalSessions').textContent = data.stats.total;
+  $('modalJoined').textContent = formatDate(data.merchant.created_at);
+  $('modalEmail').textContent = data.merchant.email;
+  $('modalApiKey').textContent = data.merchant.api_key;
+  
+  $('merchantModal').classList.add('show');
+}
+
+function closeModal() {
+  $('merchantModal').classList.remove('show');
+}
+
+
+if($('noticeForm')) {
+  $('noticeForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const title = $('noticeTitle').value;
+    const message = $('noticeMessage').value;
+    try {
+      await apiFetch('/notices', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({ title, message })
+      });
+      alert('Notice Published!');
+      $('noticeForm').reset();
+    } catch(err) {
+      alert('Error publishing notice');
+    }
+  });
+}
+
+init();
+</script>
+
+<!-- Edit Merchant Modal -->
+<div id="editMerchantModal" class="fixed inset-0 bg-black/60 z-50 hidden flex items-center justify-center p-4">
+  <div class="bg-white rounded-2xl w-full max-w-md shadow-2xl overflow-hidden relative">
+    <div class="p-6 border-b border-gray-100 flex justify-between items-center">
+      <h3 class="text-xl font-bold text-gray-800" id="editModalTitle">Edit Merchant</h3>
+      <button onclick="document.getElementById('editMerchantModal').classList.add('hidden')" class="text-gray-400 hover:text-gray-600"><i class="ph ph-x text-2xl"></i></button>
+    </div>
+    <div class="p-6">
+      <form id="editMerchantForm" class="space-y-4">
+        <input type="hidden" id="editMerchantId">
+        
+        <div>
+          <label class="block text-sm font-semibold text-gray-700 mb-1">Plan Type</label>
+          <select id="editMerchantPlan" class="w-full p-2.5 border border-gray-300 rounded-lg outline-none focus:border-blue-500">
+            <option value="free">Free</option>
+            <option value="growth">Growth</option>
+            <option value="business">Business</option>
+          </select>
+        </div>
+        
+        <div>
+          <label class="block text-sm font-semibold text-gray-700 mb-1">SMS Credits</label>
+          <input type="number" id="editMerchantCredits" class="w-full p-2.5 border border-gray-300 rounded-lg outline-none focus:border-blue-500" min="0">
+        </div>
+        
+        <div>
+          <label class="block text-sm font-semibold text-gray-700 mb-1">Account Status</label>
+          <select id="editMerchantStatus" class="w-full p-2.5 border border-gray-300 rounded-lg outline-none focus:border-blue-500">
+            <option value="active">Active</option>
+            <option value="pending">Pending</option>
+            <option value="suspended">Suspended</option>
+          </select>
+        </div>
+        
+        <div class="pt-4">
+          <button type="submit" class="w-full bg-blue-600 text-white py-3 rounded-lg font-bold hover:bg-blue-700 transition">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script src="admin.js"></script>
+
+<!-- Add Staff Modal -->
+<div id="addStaffModal" class="fixed inset-0 bg-black/60 z-50 hidden flex items-center justify-center p-4">
+  <div class="bg-darkCard border border-darkBorder rounded-2xl w-full max-w-md shadow-2xl overflow-hidden relative">
+    <div class="p-6 border-b border-darkBorder flex justify-between items-center">
+      <h3 class="text-xl font-bold text-darkText bn-font">নতুন স্টাফ যুক্ত করুন</h3>
+      <button onclick="document.getElementById('addStaffModal').classList.add('hidden')" class="text-gray-400 hover:text-gray-200"><i class="ph ph-x text-2xl"></i></button>
+    </div>
+    <div class="p-6">
+      <form id="formAddStaff" class="space-y-4">
+        <div>
+          <label class="block text-sm font-semibold text-gray-700 mb-1">Username</label>
+          <input type="text" id="staffUsername" required class="w-full p-2.5 bg-darkBg border border-darkBorder rounded-lg outline-none focus:border-brand text-darkText">
+        </div>
+        <div>
+          <label class="block text-sm font-semibold text-gray-700 mb-1">Email</label>
+          <input type="email" id="staffEmail" required class="w-full p-2.5 bg-darkBg border border-darkBorder rounded-lg outline-none focus:border-brand text-darkText">
+        </div>
+        <div>
+          <label class="block text-sm font-semibold text-gray-700 mb-1">Password</label>
+          <input type="password" id="staffPassword" required class="w-full p-2.5 bg-darkBg border border-darkBorder rounded-lg outline-none focus:border-brand text-darkText">
+        </div>
+        
+        <div class="pt-2">
+          <label class="block text-sm font-bold text-darkText mb-2">Permissions</label>
+          <div class="grid grid-cols-2 gap-2 text-sm text-gray-700">
+            <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" value="merchants" class="staff-perm w-4 h-4 rounded bg-darkBg border-darkBorder"> Merchants</label>
+            <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" value="transactions" class="staff-perm w-4 h-4 rounded bg-darkBg border-darkBorder"> Transactions</label>
+            <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" value="withdrawals" class="staff-perm w-4 h-4 rounded bg-darkBg border-darkBorder"> Withdrawals</label>
+            <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" value="tickets" class="staff-perm w-4 h-4 rounded bg-darkBg border-darkBorder"> Tickets</label>
+            <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" value="settings" class="staff-perm w-4 h-4 rounded bg-darkBg border-darkBorder"> Settings</label>
+            <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" value="staff" class="staff-perm w-4 h-4 rounded bg-darkBg border-darkBorder"> Manage Staff</label>
+          </div>
+        </div>
+        
+        <div class="pt-4">
+          <button type="submit" class="w-full bg-brand text-white py-3 rounded-lg font-bold hover:bg-brandHover transition">Create Staff</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
+<script>
+if(document.getElementById('adminSettingsForm')) {
+   document.getElementById('adminSettingsForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      alert('Platform settings saved successfully!');
+   });
+}
+</script>
